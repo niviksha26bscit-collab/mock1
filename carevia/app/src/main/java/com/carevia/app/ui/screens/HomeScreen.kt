@@ -22,22 +22,22 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountBalance
+import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Balance
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Elderly
 import androidx.compose.material.icons.outlined.Gavel
-import androidx.compose.material.icons.outlined.HealthAndSafety
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.LocalHospital
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.SupportAgent
-import androidx.compose.material.icons.outlined.WorkOutline
+import androidx.compose.material.icons.outlined.Security
+import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -81,6 +81,9 @@ fun HomeScreen(
     onViewReminders: () -> Unit = {},
     onViewProfile: () -> Unit = {},
     onViewSeniorRights: () -> Unit = {},
+    onViewLegalCategories: () -> Unit = {},
+    onViewIndianLaws: () -> Unit = {},
+    onOpenLegalDetail: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -237,6 +240,10 @@ fun HomeScreen(
                         TextButton(onClick = { selectedCategoryId = null }) {
                             Text("Show All")
                         }
+                    } else {
+                        TextButton(onClick = onViewLegalCategories) {
+                            Text("See All")
+                        }
                     }
                 }
 
@@ -257,14 +264,10 @@ fun HomeScreen(
                                 category = category,
                                 isSelected = category.id == selectedCategoryId,
                                 onClick = {
-                                    if (category.id == "cat-senior") {
-                                        onViewSeniorRights()
+                                    selectedCategoryId = if (selectedCategoryId == category.id) {
+                                        null
                                     } else {
-                                        selectedCategoryId = if (selectedCategoryId == category.id) {
-                                            null
-                                        } else {
-                                            category.id
-                                        }
+                                        category.id
                                     }
                                 },
                             )
@@ -325,6 +328,57 @@ fun HomeScreen(
                         onClick = { activeRight = right },
                     )
                 }
+            }
+        }
+
+        // Indian Legal Awareness Banner Card
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .clickable(onClick = onViewIndianLaws),
+            shape = MaterialTheme.shapes.large,
+            colors = CardDefaults.cardColors(containerColor = CareviaPrimaryContainer),
+            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surface),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Gavel,
+                        contentDescription = null,
+                        tint = CareviaPrimary,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Indian Legal Awareness",
+                        style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                    Text(
+                        text = "MWPSC Act, 2007 & official govt. references",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f),
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Outlined.ChevronRight,
+                    contentDescription = "Open Indian Legal Awareness",
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                )
             }
         }
 
@@ -399,6 +453,17 @@ fun HomeScreen(
                 }
             },
             confirmButton = {
+                TextButton(
+                    onClick = {
+                        val targetCategory = right.categoryId
+                        activeRight = null
+                        onOpenLegalDetail(targetCategory)
+                    },
+                ) {
+                    Text("Read Full Page")
+                }
+            },
+            dismissButton = {
                 TextButton(onClick = { activeRight = null }) {
                     Text("Close")
                 }
@@ -465,13 +530,12 @@ private fun LegalCategoryCard(
     onClick: () -> Unit,
 ) {
     val icon = when (category.id) {
-        "cat-senior" -> Icons.Outlined.Elderly
-        "cat-patient" -> Icons.Outlined.HealthAndSafety
-        "cat-privacy" -> Icons.Outlined.Shield
-        "cat-insurance" -> Icons.Outlined.ReceiptLong
-        "cat-consent" -> Icons.Outlined.Description
-        "cat-leave" -> Icons.Outlined.WorkOutline
-        "cat-complaints" -> Icons.Outlined.SupportAgent
+        "cat-maintenance" -> Icons.Outlined.VolunteerActivism
+        "cat-property" -> Icons.Outlined.Home
+        "cat-healthcare" -> Icons.Outlined.LocalHospital
+        "cat-pensions" -> Icons.Outlined.AccountBalanceWallet
+        "cat-protection" -> Icons.Outlined.Security
+        "cat-welfare" -> Icons.Outlined.AccountBalance
         else -> Icons.Outlined.Balance
     }
 

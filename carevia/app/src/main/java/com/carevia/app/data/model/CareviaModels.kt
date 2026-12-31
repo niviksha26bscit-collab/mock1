@@ -39,6 +39,20 @@ data class LegalCategory(
     val title: String,
     val subtitle: String,
     val articleCount: Int,
+    val overview: String = "",
+    val keyTopics: List<String> = emptyList(),
+)
+
+data class LegalDetailPage(
+    val categoryId: String,
+    val title: String,
+    val subtitle: String,
+    val explanation: String,
+    val exampleTitle: String,
+    val exampleScenario: String,
+    val importantPoints: List<String>,
+    val helplineNote: String? = null,
+    val references: List<LegalReference> = emptyList(),
 )
 
 data class FeaturedRight(
@@ -57,4 +71,22 @@ data class SeniorCitizenRight(
     val simpleExplanation: String,
     val keyPoints: List<String>,
     val helpfulTip: String,
+)
+
+data class LegalReference(
+    val label: String,
+    val source: String,
+    val url: String,
+)
+
+data class IndianLawGuide(
+    val id: String,
+    val shortTitle: String,
+    val officialName: String,
+    val year: String,
+    val categoryTag: String,
+    val summary: String,
+    val keyProvisions: List<String>,
+    val helplineNote: String? = null,
+    val references: List<LegalReference>,
 )

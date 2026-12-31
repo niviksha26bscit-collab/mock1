@@ -21,6 +21,11 @@ sealed class CareviaRoute(
     data object Reminders : CareviaRoute(route = "reminders", label = "Reminders", icon = Icons.Outlined.Notifications)
     data object Profile : CareviaRoute(route = "profile", label = "Profile", icon = Icons.Outlined.Person)
     data object SeniorRights : CareviaRoute(route = "senior_rights", label = "Senior Rights")
+    data object LegalCategories : CareviaRoute(route = "legal_categories", label = "Legal Categories")
+    data object IndianLegalAwareness : CareviaRoute(route = "indian_legal_awareness", label = "Indian Laws")
+    data object LegalDetail : CareviaRoute(route = "legal_detail/{categoryId}", label = "Legal Guide") {
+        fun createRoute(categoryId: String) = "legal_detail/$categoryId"
+    }
 
     companion object {
         val bottomNavItems = listOf(Home, Appointments, Reminders, Profile)

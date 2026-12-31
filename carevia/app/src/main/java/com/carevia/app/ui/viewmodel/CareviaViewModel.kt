@@ -37,6 +37,8 @@ class CareviaViewModel(
             legalCategories = repository.getLegalCategories(),
             featuredRights = repository.getFeaturedRights(),
             seniorCitizenRights = repository.getSeniorCitizenRights(),
+            indianLawGuides = repository.getIndianLawGuides(),
+            legalDetailPages = repository.getLegalDetailPages(),
         ),
     )
     val uiState: StateFlow<CareviaUiState> = _uiState.asStateFlow()

@@ -5,7 +5,9 @@ import com.carevia.app.data.model.CareAppointment
 import com.carevia.app.data.model.CareReminder
 import com.carevia.app.data.model.CareSummary
 import com.carevia.app.data.model.FeaturedRight
+import com.carevia.app.data.model.IndianLawGuide
 import com.carevia.app.data.model.LegalCategory
+import com.carevia.app.data.model.LegalDetailPage
 import com.carevia.app.data.model.SeniorCitizenRight
 
 data class CareviaUiState(
@@ -28,4 +30,6 @@ data class CareviaUiState(
     val legalCategories: List<LegalCategory> = emptyList(),
     val featuredRights: List<FeaturedRight> = emptyList(),
     val seniorCitizenRights: List<SeniorCitizenRight> = emptyList(),
+    val indianLawGuides: List<IndianLawGuide> = emptyList(),
+    val legalDetailPages: List<LegalDetailPage> = emptyList(),
 )

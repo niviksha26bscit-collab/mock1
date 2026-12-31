@@ -11,11 +11,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.carevia.app.ui.screens.AppointmentsScreen
 import com.carevia.app.ui.screens.ForgotPasswordScreen
 import com.carevia.app.ui.screens.HomeScreen
+import com.carevia.app.ui.screens.IndianLegalAwarenessScreen
+import com.carevia.app.ui.screens.LegalCategoriesScreen
+import com.carevia.app.ui.screens.LegalDetailScreen
 import com.carevia.app.ui.screens.LoginScreen
 import com.carevia.app.ui.screens.ProfileScreen
 import com.carevia.app.ui.screens.RegisterScreen
@@ -154,6 +159,52 @@ fun CareviaNavHost(
                         launchSingleTop = true
                     }
                 },
+                onViewLegalCategories = {
+                    navController.navigate(CareviaRoute.LegalCategories.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onViewIndianLaws = {
+                    navController.navigate(CareviaRoute.IndianLegalAwareness.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onOpenLegalDetail = { categoryId ->
+                    navController.navigate(CareviaRoute.LegalDetail.createRoute(categoryId)) {
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+        composable(
+            route = CareviaRoute.LegalDetail.route,
+            arguments = listOf(navArgument("categoryId") { type = NavType.StringType }),
+        ) { backStackEntry ->
+            val categoryId = backStackEntry.arguments?.getString("categoryId")
+            val page = uiState.legalDetailPages.firstOrNull { it.categoryId == categoryId }
+                ?: uiState.legalDetailPages.firstOrNull()
+            if (page != null) {
+                LegalDetailScreen(
+                    page = page,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+        }
+        composable(CareviaRoute.IndianLegalAwareness.route) {
+            IndianLegalAwarenessScreen(
+                laws = uiState.indianLawGuides,
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(CareviaRoute.LegalCategories.route) {
+            LegalCategoriesScreen(
+                categories = uiState.legalCategories,
+                onOpenCategoryDetail = { categoryId ->
+                    navController.navigate(CareviaRoute.LegalDetail.createRoute(categoryId)) {
+                        launchSingleTop = true
+                    }
+                },
+                onBack = { navController.popBackStack() },
             )
         }
         composable(CareviaRoute.SeniorRights.route) {

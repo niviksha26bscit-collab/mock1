@@ -6,7 +6,10 @@ import com.carevia.app.data.model.CareProvider
 import com.carevia.app.data.model.CareReminder
 import com.carevia.app.data.model.CareSummary
 import com.carevia.app.data.model.FeaturedRight
+import com.carevia.app.data.model.IndianLawGuide
 import com.carevia.app.data.model.LegalCategory
+import com.carevia.app.data.model.LegalDetailPage
+import com.carevia.app.data.model.LegalReference
 import com.carevia.app.data.model.SeniorCitizenRight
 
 interface CareviaRepository {
@@ -16,6 +19,8 @@ interface CareviaRepository {
     fun getLegalCategories(): List<LegalCategory>
     fun getFeaturedRights(): List<FeaturedRight>
     fun getSeniorCitizenRights(): List<SeniorCitizenRight>
+    fun getIndianLawGuides(): List<IndianLawGuide>
+    fun getLegalDetailPages(): List<LegalDetailPage>
 }
 
 class FakeCareviaRepository : CareviaRepository {
@@ -70,54 +75,90 @@ class FakeCareviaRepository : CareviaRepository {
 
     private val sampleLegalCategories = listOf(
         LegalCategory(
-            id = "cat-senior",
-            title = "Senior Rights",
-            subtitle = "Support, safety & dignity",
-            articleCount = 6,
-        ),
-        LegalCategory(
-            id = "cat-patient",
-            title = "Patient Rights",
-            subtitle = "Access, respect & fair care",
-            articleCount = 8,
-        ),
-        LegalCategory(
-            id = "cat-privacy",
-            title = "Privacy & Data",
-            subtitle = "Records & confidentiality",
-            articleCount = 6,
-        ),
-        LegalCategory(
-            id = "cat-insurance",
-            title = "Insurance & Billing",
-            subtitle = "Claims, estimates & appeals",
+            id = "cat-maintenance",
+            title = "Maintenance Rights",
+            subtitle = "Support for daily living & care",
             articleCount = 5,
+            overview = "Maintenance rights help ensure older adults receive fair support for food, shelter, clothing, and medical needs from legally responsible family members or heirs.",
+            keyTopics = listOf(
+                "Right to basic food, housing, and medical support",
+                "Who is legally responsible for maintenance",
+                "How to apply to a welfare tribunal for support",
+                "Keeping records of bills and daily expenses",
+            ),
         ),
         LegalCategory(
-            id = "cat-consent",
-            title = "Consent & Directives",
-            subtitle = "Treatment choices & proxies",
-            articleCount = 4,
+            id = "cat-property",
+            title = "Property Rights",
+            subtitle = "Ownership, wills & home security",
+            articleCount = 6,
+            overview = "Your home, land, and savings belong to you. Property rights protect you against forced eviction, unfair pressure to sign deeds, and neglected gift agreements.",
+            keyTopics = listOf(
+                "Full control over self-earned property and assets",
+                "Writing and safely storing a clear will",
+                "Safeguards when gifting or transferring property",
+                "Protection against being forced out of your home",
+            ),
         ),
         LegalCategory(
-            id = "cat-leave",
-            title = "Workplace & Leave",
-            subtitle = "Medical leave & accommodations",
+            id = "cat-healthcare",
+            title = "Healthcare",
+            subtitle = "Treatment access, consent & records",
+            articleCount = 6,
+            overview = "Healthcare rights ensure you are treated with dignity, given clear explanations before procedures, and able to access your own medical records anytime.",
+            keyTopics = listOf(
+                "Right to informed consent and second opinions",
+                "Priority queues and accessible hospital care",
+                "Access to lab results, prescriptions, and visit notes",
+                "Understanding itemized bills and insurance appeals",
+            ),
+        ),
+        LegalCategory(
+            id = "cat-pensions",
+            title = "Pensions",
+            subtitle = "Retirement benefits & timely payouts",
             articleCount = 5,
+            overview = "Pension rules protect your earned retirement income, survivor benefits, and fair, timely disbursement through banks or government offices.",
+            keyTopics = listOf(
+                "Checking monthly pension eligibility and amounts",
+                "Nominating a spouse or dependent for family pension",
+                "Annual life certificate submissions made simple",
+                "How to raise a complaint for delayed payments",
+            ),
         ),
         LegalCategory(
-            id = "cat-complaints",
-            title = "Complaints & Aid",
-            subtitle = "Advocacy & grievance steps",
-            articleCount = 4,
+            id = "cat-protection",
+            title = "Protection",
+            subtitle = "Safety from abuse, neglect & scams",
+            articleCount = 5,
+            overview = "Protection laws guard senior citizens against physical, emotional, or financial abuse, neglect, and phone or online scams targeting savings.",
+            keyTopics = listOf(
+                "Recognizing fraud calls, fake OTPs, and phishing",
+                "Reporting elder abuse or unsafe living conditions",
+                "Emergency helplines and trusted contact plans",
+                "Safe banking habits to protect your account",
+            ),
+        ),
+        LegalCategory(
+            id = "cat-welfare",
+            title = "Government Welfare Schemes",
+            subtitle = "Subsidies, insurance & concessions",
+            articleCount = 7,
+            overview = "Government welfare schemes provide financial relief through health coverage, travel concessions, tax rebates, housing aid, and free legal advice.",
+            keyTopics = listOf(
+                "Senior citizen health insurance and clinic programs",
+                "Monthly old-age pension and assistance schemes",
+                "Rail, bus, and public service concessions",
+                "Free legal aid centers and priority court hearings",
+            ),
         ),
     )
 
     private val sampleFeaturedRights = listOf(
         FeaturedRight(
             id = "right-1",
-            categoryId = "cat-privacy",
-            categoryTitle = "Privacy & Data",
+            categoryId = "cat-healthcare",
+            categoryTitle = "Healthcare",
             title = "Right to Access Your Medical Records",
             summary = "You can request copies of your diagnoses, lab results, prescriptions, and visit notes in digital or paper format.",
             keyTakeaways = listOf(
@@ -128,38 +169,62 @@ class FakeCareviaRepository : CareviaRepository {
         ),
         FeaturedRight(
             id = "right-2",
-            categoryId = "cat-consent",
-            categoryTitle = "Consent & Directives",
-            title = "Right to Informed Consent",
-            summary = "Before any non-emergency treatment or procedure, your provider must clearly explain benefits, risks, and alternatives.",
+            categoryId = "cat-maintenance",
+            categoryTitle = "Maintenance Rights",
+            title = "Right to Financial Support & Care",
+            summary = "Aging parents who cannot meet basic needs may seek fair monthly support for food, housing, and medical expenses.",
             keyTakeaways = listOf(
-                "Ask questions in plain language or request an interpreter at any time.",
-                "You may seek a second opinion before agreeing to a major procedure.",
-                "You have the right to accept or refuse recommended treatments.",
+                "Support covers essentials like shelter, healthy meals, clothing, and medicines.",
+                "Welfare tribunals offer a simpler, faster way to request maintenance.",
+                "Keep medical receipts and expense notes ready when seeking help.",
             ),
         ),
         FeaturedRight(
             id = "right-3",
-            categoryId = "cat-insurance",
-            categoryTitle = "Insurance & Billing",
-            title = "Protection Against Surprise Billing",
-            summary = "Request itemized bills and cost estimates before planned care so you can review and dispute unexpected charges.",
+            categoryId = "cat-property",
+            categoryTitle = "Property Rights",
+            title = "Safeguards on Property Transfers & Gifts",
+            summary = "Never feel rushed to sign over a home or land. Conditional gift deeds can often be reviewed if promised care stops.",
             keyTakeaways = listOf(
-                "Always ask for an itemized statement showing each service code and charge.",
-                "Check whether your provider and facility are in-network before scheduled visits.",
-                "If a claim is denied, you have the right to file a formal written appeal.",
+                "Read all documents carefully with a trusted advisor before signing.",
+                "Keep original wills, deeds, and bank records in a secure place.",
+                "You cannot be forced out of your own home against your will.",
             ),
         ),
         FeaturedRight(
             id = "right-4",
-            categoryId = "cat-patient",
-            categoryTitle = "Patient Rights",
-            title = "Right to Non-Discriminatory Care",
-            summary = "Every patient is entitled to respectful, timely, and equitable care regardless of background, language, or disability.",
+            categoryId = "cat-pensions",
+            categoryTitle = "Pensions",
+            title = "Timely Pension & Family Nomination Rights",
+            summary = "Ensure your pension payouts stay active and nominate a spouse or dependent so benefits remain protected.",
             keyTakeaways = listOf(
-                "Accessible communication support should be provided when needed.",
-                "Report unfair treatment to the clinic's patient advocate or ombudsman.",
-                "Keep notes of dates, names, and written summaries if raising a concern.",
+                "Keep nominee details updated with your bank or pension office.",
+                "Submit annual life certificates on time to avoid interruptions.",
+                "Follow up with a written grievance if a payout is delayed.",
+            ),
+        ),
+        FeaturedRight(
+            id = "right-5",
+            categoryId = "cat-protection",
+            categoryTitle = "Protection",
+            title = "Protection Against Scams & Fraud",
+            summary = "Real banks and officials will never ask for your OTP, PIN, or password over a phone call or text message.",
+            keyTakeaways = listOf(
+                "Hang up on urgent or frightening calls asking for secret codes.",
+                "Check with a trusted family member before sending any money.",
+                "Report suspicious activity to your bank immediately.",
+            ),
+        ),
+        FeaturedRight(
+            id = "right-6",
+            categoryId = "cat-welfare",
+            categoryTitle = "Government Welfare Schemes",
+            title = "Accessing Senior Concessions & Free Legal Aid",
+            summary = "Older adults may qualify for subsidized health insurance, travel discounts, old-age assistance, and free legal guidance.",
+            keyTakeaways = listOf(
+                "Carry an age/ID proof document when applying for concessions.",
+                "Check local district offices for available senior welfare programs.",
+                "Legal aid centers provide free initial advice and form assistance.",
             ),
         ),
     )
@@ -239,6 +304,348 @@ class FakeCareviaRepository : CareviaRepository {
         ),
     )
 
+    private val sampleIndianLawGuides = listOf(
+        IndianLawGuide(
+            id = "law-mwpsc-2007",
+            shortTitle = "MWPSC Act, 2007",
+            officialName = "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+            year = "2007",
+            categoryTag = "Maintenance & Welfare",
+            summary = "A landmark Indian law that gives senior citizens (60+) and parents a simple, affordable way to claim maintenance, healthcare, and protection of property and life.",
+            keyProvisions = listOf(
+                "Children and adult relatives who inherit property have a legal duty to provide maintenance covering food, shelter, clothing, and medical care.",
+                "Maintenance Tribunals offer a faster, simpler process than regular civil courts, without mandatory lawyer fees.",
+                "Under Section 23, if a senior citizen transfers property on the condition of care and that care is refused, the Tribunal can declare the transfer void.",
+                "State governments are encouraged to maintain old-age homes and provide dedicated hospital beds and priority care for seniors.",
+            ),
+            helplineNote = "Elder Line (National Helpline for Senior Citizens): 14567",
+            references = listOf(
+                LegalReference(
+                    label = "India Code — Full Act Text",
+                    source = "Legislative Department, Govt. of India",
+                    url = "https://www.indiacode.nic.in/handle/123456789/2033",
+                ),
+                LegalReference(
+                    label = "Ministry of Social Justice & Empowerment",
+                    source = "Senior Citizens Welfare Portal",
+                    url = "https://socialjustice.gov.in/",
+                ),
+            ),
+        ),
+        IndianLawGuide(
+            id = "law-nalsa-1987",
+            shortTitle = "Legal Services Authorities Act, 1987",
+            officialName = "Legal Services Authorities Act, 1987 (Free Legal Aid)",
+            year = "1987",
+            categoryTag = "Free Legal Aid",
+            summary = "Establishes National, State, and District Legal Services Authorities so eligible citizens—including senior citizens in many states—can receive free legal advice and representation.",
+            keyProvisions = listOf(
+                "Provides access to free legal counsel, help drafting applications, and Lok Adalat dispute resolution.",
+                "Lok Adalats settle disputes amicably with no court fees and fast decisions.",
+                "Senior citizens can contact their District Legal Services Authority (DLSA) or NALSA helpline for guidance.",
+            ),
+            helplineNote = "NALSA Free Legal Aid Helpline: 15100",
+            references = listOf(
+                LegalReference(
+                    label = "NALSA Official Portal",
+                    source = "National Legal Services Authority",
+                    url = "https://nalsa.gov.in/",
+                ),
+                LegalReference(
+                    label = "India Code — Legal Services Authorities Act",
+                    source = "Legislative Department, Govt. of India",
+                    url = "https://www.indiacode.nic.in/",
+                ),
+            ),
+        ),
+        IndianLawGuide(
+            id = "law-npop-1999",
+            shortTitle = "NPOP, 1999",
+            officialName = "National Policy on Older Persons (NPOP), 1999",
+            year = "1999",
+            categoryTag = "Government Welfare",
+            summary = "India's guiding national policy aimed at supporting the well-being, financial security, healthcare, shelter, and protection of older persons across the country.",
+            keyProvisions = listOf(
+                "Promotes financial security, pension awareness, and age-friendly public services.",
+                "Encourages affordable geriatric healthcare and community-based elder care.",
+                "Supports awareness against elder abuse and promotes dignified ageing.",
+            ),
+            references = listOf(
+                LegalReference(
+                    label = "Ministry of Social Justice & Empowerment",
+                    source = "Govt. of India Policy Archive",
+                    url = "https://socialjustice.gov.in/",
+                ),
+            ),
+        ),
+        IndianLawGuide(
+            id = "law-succession",
+            shortTitle = "Succession & Will Laws",
+            officialName = "Hindu Succession Act, 1956 & Indian Succession Act, 1925",
+            year = "1925 / 1956",
+            categoryTag = "Property Rights",
+            summary = "These laws govern inheritance, property rights, and making a valid Will so your assets pass smoothly according to your wishes and applicable personal laws.",
+            keyProvisions = listOf(
+                "Self-acquired property can generally be transferred or willed as the owner chooses.",
+                "A clearly written, signed, and witnessed Will helps prevent family disputes.",
+                "Legal heirs can seek succession certificates or probate when settling estates.",
+            ),
+            references = listOf(
+                LegalReference(
+                    label = "India Code — Central Acts Repository",
+                    source = "Legislative Department, Govt. of India",
+                    url = "https://www.indiacode.nic.in/",
+                ),
+            ),
+        ),
+        IndianLawGuide(
+            id = "law-health-pmjay",
+            shortTitle = "Healthcare & AB-PMJAY",
+            officialName = "Ayushman Bharat — Pradhan Mantri Jan Arogya Yojana (AB-PMJAY)",
+            year = "2018",
+            categoryTag = "Healthcare",
+            summary = "A flagship public health assurance scheme offering cashless hospitalization coverage for eligible families and senior citizens at empanelled hospitals.",
+            keyProvisions = listOf(
+                "Provides cashless secondary and tertiary hospitalization benefits at empanelled public and private hospitals.",
+                "Recent expansions include dedicated senior citizen coverage guidelines—verify eligibility on the official portal.",
+                "Carry your Aadhaar/ID proof and scheme card when seeking empanelled care.",
+            ),
+            helplineNote = "AB-PMJAY Helpline: 14555",
+            references = listOf(
+                LegalReference(
+                    label = "PM-JAY Official Portal",
+                    source = "National Health Authority, Govt. of India",
+                    url = "https://pmjay.gov.in/",
+                ),
+            ),
+        ),
+        IndianLawGuide(
+            id = "law-pension-rules",
+            shortTitle = "Pension & Retirement Rules",
+            officialName = "Central Civil Services (Pension) Rules & Pensioners' Portal",
+            year = "2021",
+            categoryTag = "Pensions",
+            summary = "Provides rules for retirement pensions, family pensions, life certificates, and grievance redressal for eligible government pensioners.",
+            keyProvisions = listOf(
+                "Family pension safeguards protect eligible spouses and dependents.",
+                "Annual Digital Life Certificate (Jeevan Pramaan) simplifies verification.",
+                "Centralized grievance portals help resolve delayed or incorrect payouts.",
+            ),
+            references = listOf(
+                LegalReference(
+                    label = "Pensioners' Portal",
+                    source = "Dept. of Pension & Pensioners' Welfare",
+                    url = "https://pensionersportal.gov.in/",
+                ),
+            ),
+        ),
+        IndianLawGuide(
+            id = "law-it-cyber",
+            shortTitle = "IT Act, 2000 & Cyber Safety",
+            officialName = "Information Technology Act, 2000 (Online Fraud Protection)",
+            year = "2000",
+            categoryTag = "Protection",
+            summary = "Addresses cyber offences, identity theft, impersonation, and online financial fraud—protecting senior citizens from digital scams and unauthorized transactions.",
+            keyProvisions = listOf(
+                "Covers impersonation, phishing, and cheating by personation using electronic devices.",
+                "Quick reporting of bank or UPI fraud improves chances of freezing stolen funds.",
+                "Never share OTPs, ATM PINs, or remote-access apps with unknown callers.",
+            ),
+            helplineNote = "National Cyber Crime Helpline: 1930",
+            references = listOf(
+                LegalReference(
+                    label = "National Cyber Crime Reporting Portal",
+                    source = "Ministry of Home Affairs, Govt. of India",
+                    url = "https://cybercrime.gov.in/",
+                ),
+            ),
+        ),
+        IndianLawGuide(
+            id = "law-income-tax",
+            shortTitle = "Income-tax Act, 1961",
+            officialName = "Income-tax Act, 1961 (Senior & Super Senior Benefits)",
+            year = "1961",
+            categoryTag = "Government Welfare",
+            summary = "Includes special tax slabs, higher deduction limits for health insurance and medical treatment, and simplified filing exemptions for eligible senior citizens (60+ and 80+).",
+            keyProvisions = listOf(
+                "Senior citizens (60–79) and super senior citizens (80+) have distinct tax relief provisions depending on the chosen tax regime.",
+                "Deductions for interest income and medical/health insurance may apply under the old regime.",
+                "Always check the latest annual Finance Act rules on the official Income Tax portal.",
+            ),
+            references = listOf(
+                LegalReference(
+                    label = "Income Tax Department Portal",
+                    source = "CBDT, Govt. of India",
+                    url = "https://www.incometaxindia.gov.in/",
+                ),
+            ),
+        ),
+    )
+
+    private val sampleLegalDetailPages = listOf(
+        LegalDetailPage(
+            categoryId = "cat-maintenance",
+            title = "Maintenance Rights",
+            subtitle = "Support for daily living, housing & medical care",
+            explanation = "Under the Maintenance and Welfare of Parents and Senior Citizens Act, 2007, parents and senior citizens (60+) who cannot maintain themselves from their own income or property can seek monthly financial support from adult children or legal heirs who stand to inherit their property. The goal is to ensure every older adult lives with dignity, adequate food, safe shelter, and timely medical care.",
+            exampleTitle = "Example: Requesting Monthly Support",
+            exampleScenario = "Mrs. Meera, aged 72, has no regular pension and lives alone. Her two adult children stopped helping with rent and medicine bills. She can submit a simple application to the local Maintenance Tribunal asking for fair monthly support. The Tribunal aims to resolve the matter quickly without requiring an expensive lawyer.",
+            importantPoints = listOf(
+                "Maintenance covers food, clothing, housing, and necessary medical treatment.",
+                "Applications are filed before the local Maintenance Tribunal, which is simpler and faster than civil courts.",
+                "Keep copies of medical prescriptions, hospital bills, and monthly expense receipts.",
+                "If a senior citizen is unable to apply alone, a trusted organization or authorized representative may assist.",
+            ),
+            helplineNote = "Elder Line (National Helpline): 14567",
+            references = listOf(
+                LegalReference(
+                    label = "India Code — MWPSC Act, 2007",
+                    source = "Legislative Department, Govt. of India",
+                    url = "https://www.indiacode.nic.in/handle/123456789/2033",
+                ),
+                LegalReference(
+                    label = "Ministry of Social Justice & Empowerment",
+                    source = "Senior Citizens Welfare Portal",
+                    url = "https://socialjustice.gov.in/",
+                ),
+            ),
+        ),
+        LegalDetailPage(
+            categoryId = "cat-property",
+            title = "Property Rights",
+            subtitle = "Ownership, Wills & protection from eviction",
+            explanation = "Senior citizens have full legal rights over self-earned money, land, and housing. No one can force you to sign a deed, sell your home, or leave your residence against your will. Under Section 23 of the MWPSC Act, 2007, if a senior citizen transfers property on the written condition that the recipient will care for them and that care is later denied, the Tribunal can cancel the transfer.",
+            exampleTitle = "Example: Conditional Property Gift",
+            exampleScenario = "Mr. Rao gifted his house to his nephew with a clause stating he would be cared for and allowed to live there. After the transfer, the nephew stopped supporting him and asked him to leave. Mr. Rao can approach the Maintenance Tribunal to request cancellation of the gift deed under Section 23.",
+            importantPoints = listOf(
+                "Never sign blank pages or property documents without reading them thoroughly with a trusted advisor.",
+                "Write a clear, signed, and witnessed Will to ensure your wishes are respected.",
+                "Include care conditions in writing whenever gifting or transferring property.",
+                "Store original deeds, Wills, and bank records safely and keep copies with a trusted person.",
+            ),
+            helplineNote = "NALSA Free Legal Aid Helpline: 15100",
+            references = listOf(
+                LegalReference(
+                    label = "India Code — Central Acts & Succession Laws",
+                    source = "Legislative Department, Govt. of India",
+                    url = "https://www.indiacode.nic.in/",
+                ),
+                LegalReference(
+                    label = "India Code — MWPSC Act, 2007 (Section 23)",
+                    source = "Legislative Department, Govt. of India",
+                    url = "https://www.indiacode.nic.in/handle/123456789/2033",
+                ),
+            ),
+        ),
+        LegalDetailPage(
+            categoryId = "cat-healthcare",
+            title = "Healthcare Rights",
+            subtitle = "Medical access, consent & records",
+            explanation = "Every patient—especially senior citizens—has the right to respectful, non-discriminatory medical care. Healthcare providers should explain diagnoses, medicines, risks, and expected costs in plain language before non-emergency treatment. Patients also have the right to access copies of their lab reports, prescriptions, and hospital bills.",
+            exampleTitle = "Example: Asking for Clear Information",
+            exampleScenario = "Before a knee surgery, Mr. Sharma wants to understand recovery time, risks, and alternatives. He has the right to ask the doctor to explain in simple terms, bring his daughter to take notes, request a cost estimate, and seek a second opinion before signing consent.",
+            importantPoints = listOf(
+                "Always ask for an itemized hospital bill and copies of discharge summaries.",
+                "You have the right to accept or refuse recommended treatments after being informed.",
+                "Public hospitals are encouraged to provide priority queues and dedicated beds for senior citizens.",
+                "Check if you are eligible for cashless coverage under government schemes like AB-PMJAY.",
+            ),
+            helplineNote = "AB-PMJAY Health Scheme Helpline: 14555",
+            references = listOf(
+                LegalReference(
+                    label = "Ayushman Bharat — PM-JAY Portal",
+                    source = "National Health Authority, Govt. of India",
+                    url = "https://pmjay.gov.in/",
+                ),
+                LegalReference(
+                    label = "Ministry of Social Justice & Empowerment",
+                    source = "Govt. of India",
+                    url = "https://socialjustice.gov.in/",
+                ),
+            ),
+        ),
+        LegalDetailPage(
+            categoryId = "cat-pensions",
+            title = "Pension Rights",
+            subtitle = "Retirement benefits, nominees & grievances",
+            explanation = "Pensions are a vital source of financial independence after retirement. Laws and service rules protect eligible pensioners' right to timely monthly payouts, family pension benefits for surviving spouses or dependents, and accessible grievance portals if payments are delayed or miscalculated.",
+            exampleTitle = "Example: Delayed Pension Payout",
+            exampleScenario = "Mrs. Iyer noticed her monthly pension did not arrive after submitting her annual life certificate. She can keep her acknowledgment receipt, contact her bank branch's pension desk, and—if unresolved—raise a formal complaint through the Pensioners' Portal.",
+            importantPoints = listOf(
+                "Submit your annual Life Certificate (Jeevan Pramaan) before the deadline each year.",
+                "Ensure your spouse or eligible dependent is properly listed as a nominee.",
+                "Keep pension payment orders (PPO), passbooks, and receipts organized.",
+                "Save written complaint reference numbers when following up on delays.",
+            ),
+            references = listOf(
+                LegalReference(
+                    label = "Pensioners' Portal",
+                    source = "Dept. of Pension & Pensioners' Welfare, Govt. of India",
+                    url = "https://pensionersportal.gov.in/",
+                ),
+            ),
+        ),
+        LegalDetailPage(
+            categoryId = "cat-protection",
+            title = "Protection Against Abuse & Fraud",
+            subtitle = "Safety from neglect, scams & cyber crime",
+            explanation = "Senior citizens are legally protected against physical, emotional, and financial abuse, as well as digital fraud. Under the Information Technology Act, 2000 and criminal laws, impersonating banks or officials to steal OTPs, passwords, or money is a punishable offence. Reporting fraud quickly improves the chance of stopping unauthorized transfers.",
+            exampleTitle = "Example: Fake Bank KYC Call",
+            exampleScenario = "Mr. Kapoor receives an urgent call claiming his bank account will be blocked unless he shares a 6-digit OTP. Knowing that real banks never ask for OTPs over the phone, he hangs up immediately, checks with his daughter, and reports the number on the National Cyber Crime Portal.",
+            importantPoints = listOf(
+                "Never share your OTP, ATM PIN, CVV, or banking password with anyone on a call or SMS.",
+                "Do not install unknown screen-sharing or remote-access apps requested by callers.",
+                "Keep SMS and email transaction alerts enabled on all bank accounts.",
+                "Report financial fraud right away to your bank and call helpline 1930.",
+            ),
+            helplineNote = "National Cyber Crime Helpline: 1930 | Elder Line: 14567",
+            references = listOf(
+                LegalReference(
+                    label = "National Cyber Crime Reporting Portal",
+                    source = "Ministry of Home Affairs, Govt. of India",
+                    url = "https://cybercrime.gov.in/",
+                ),
+                LegalReference(
+                    label = "India Code — Information Technology Act, 2000",
+                    source = "Legislative Department, Govt. of India",
+                    url = "https://www.indiacode.nic.in/",
+                ),
+            ),
+        ),
+        LegalDetailPage(
+            categoryId = "cat-welfare",
+            title = "Government Welfare Schemes",
+            subtitle = "Subsidies, concessions & free legal aid",
+            explanation = "Central and state governments in India offer multiple welfare programs to ease daily expenses for senior citizens. These include free legal aid through NALSA/DLSA, old-age pension assistance, health assurance schemes, tax relief provisions under the Income-tax Act, and travel or public service concessions.",
+            exampleTitle = "Example: Accessing Free Legal Advice",
+            exampleScenario = "Mr. Das needs help understanding a property notice but worries about lawyer fees. He calls the NALSA helpline (15100) and visits his District Legal Services Authority (DLSA), where eligible senior citizens can receive free legal guidance and help preparing documents.",
+            importantPoints = listOf(
+                "Carry valid age and identity proof (such as Aadhaar or Senior Citizen Card) when applying for benefits.",
+                "Check both central government portals and your state social welfare office for local schemes.",
+                "Ask about Lok Adalats for quick, zero-fee settlement of eligible disputes.",
+                "Verify latest income tax slabs and health deductions each financial year on the official portal.",
+            ),
+            helplineNote = "NALSA Free Legal Aid: 15100 | Elder Line: 14567",
+            references = listOf(
+                LegalReference(
+                    label = "NALSA — Free Legal Services",
+                    source = "National Legal Services Authority",
+                    url = "https://nalsa.gov.in/",
+                ),
+                LegalReference(
+                    label = "Income Tax Department Portal",
+                    source = "CBDT, Govt. of India",
+                    url = "https://www.incometaxindia.gov.in/",
+                ),
+                LegalReference(
+                    label = "Ministry of Social Justice & Empowerment",
+                    source = "Govt. of India",
+                    url = "https://socialjustice.gov.in/",
+                ),
+            ),
+        ),
+    )
+
     override fun getCareSummary(): CareSummary = CareSummary(
         patientName = "Alex",
         upcomingCount = sampleAppointments.count { it.status == AppointmentStatus.UPCOMING },
@@ -254,4 +661,8 @@ class FakeCareviaRepository : CareviaRepository {
     override fun getFeaturedRights(): List<FeaturedRight> = sampleFeaturedRights
 
     override fun getSeniorCitizenRights(): List<SeniorCitizenRight> = sampleSeniorCitizenRights
+
+    override fun getIndianLawGuides(): List<IndianLawGuide> = sampleIndianLawGuides
+
+    override fun getLegalDetailPages(): List<LegalDetailPage> = sampleLegalDetailPages
 }
