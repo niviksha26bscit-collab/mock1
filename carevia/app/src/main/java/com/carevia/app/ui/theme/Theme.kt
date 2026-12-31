@@ -20,7 +20,12 @@ private val LightColorScheme = lightColorScheme(
     secondaryContainer = CareviaSecondaryContainer,
     onSecondaryContainer = CareviaOnSecondaryContainer,
     background = CareviaBackgroundLight,
+    onBackground = CareviaOnBackgroundLight,
     surface = CareviaSurfaceLight,
+    onSurface = CareviaOnBackgroundLight,
+    surfaceVariant = CareviaSurfaceVariantLight,
+    onSurfaceVariant = CareviaOnSurfaceVariantLight,
+    outline = CareviaOutlineLight,
 )
 
 private val DarkColorScheme = darkColorScheme(
@@ -29,13 +34,16 @@ private val DarkColorScheme = darkColorScheme(
     secondary = CareviaSecondaryContainer,
     onSecondary = CareviaOnSecondaryContainer,
     background = CareviaBackgroundDark,
+    onBackground = CareviaOnBackgroundDark,
     surface = CareviaSurfaceDark,
+    onSurface = CareviaOnBackgroundDark,
+    onSurfaceVariant = CareviaOnSurfaceVariantDark,
 )
 
 @Composable
 fun CareviaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
@@ -50,6 +58,7 @@ fun CareviaTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = CareviaShapes,
         content = content,
     )
 }

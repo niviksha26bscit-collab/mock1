@@ -2,10 +2,12 @@ package com.carevia.app.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -13,6 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.carevia.app.data.model.CareSummary
+import com.carevia.app.ui.components.CareviaCard
+import com.carevia.app.ui.components.PrimaryActionButton
+import com.carevia.app.ui.components.SummaryStatCard
 import com.carevia.app.ui.theme.CareviaTheme
 
 @Composable
@@ -24,30 +29,57 @@ fun HomeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Text(
-            text = "Welcome back, ${summary.patientName}",
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.primary,
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                text = "Welcome back,",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = summary.patientName,
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SummaryStatCard(
+                label = "Upcoming\nVisits",
+                value = summary.upcomingCount.toString(),
+                modifier = Modifier.weight(1f),
+            )
+            SummaryStatCard(
+                label = "Active\nReminders",
+                value = summary.activeReminders.toString(),
+                modifier = Modifier.weight(1f),
+            )
+        }
+
+        CareviaCard {
+            Text(
+                text = "Daily Care Tip",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = "Keep a glass of water nearby and take your morning medications at the same time each day.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+
+        PrimaryActionButton(
+            text = "View My Appointments",
+            onClick = onViewAppointments,
         )
-        Card {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text(
-                    text = "Upcoming appointments: ${summary.upcomingCount}",
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    text = "Active reminders: ${summary.activeReminders}",
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-            }
-        }
-        Button(onClick = onViewAppointments) {
-            Text("View Appointments")
-        }
     }
 }
 
