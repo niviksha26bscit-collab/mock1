@@ -21,7 +21,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.Balance
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Elderly
@@ -56,6 +58,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.carevia.app.data.bookmarks.BookmarkManager
 import com.carevia.app.data.model.SeniorCitizenRight
 import com.carevia.app.ui.components.CareviaCard
 import com.carevia.app.ui.theme.CareviaPrimary
@@ -67,6 +70,8 @@ import com.carevia.app.ui.theme.CareviaTheme
 @Composable
 fun SeniorCitizenRightsScreen(
     rights: List<SeniorCitizenRight>,
+    bookmarkedIds: Set<String> = emptySet(),
+    onToggleBookmark: (String) -> Unit = {},
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -200,9 +205,12 @@ fun SeniorCitizenRightsScreen(
             }
         } else {
             filteredRights.forEach { right ->
+                val bookmarkKey = BookmarkManager.keyForSeniorRight(right.id)
                 SeniorRightCard(
                     right = right,
                     isExpanded = expandedId == right.id || query.isNotEmpty(),
+                    isBookmarked = bookmarkKey in bookmarkedIds,
+                    onToggleBookmark = { onToggleBookmark(bookmarkKey) },
                     onToggle = {
                         expandedId = if (expandedId == right.id) null else right.id
                     },
@@ -245,6 +253,8 @@ fun SeniorCitizenRightsScreen(
 private fun SeniorRightCard(
     right: SeniorCitizenRight,
     isExpanded: Boolean,
+    isBookmarked: Boolean,
+    onToggleBookmark: () -> Unit,
     onToggle: () -> Unit,
 ) {
     val icon = when (right.id) {
@@ -304,6 +314,13 @@ private fun SeniorRightCard(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                IconButton(onClick = onToggleBookmark) {
+                    Icon(
+                        imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                        contentDescription = if (isBookmarked) "Remove bookmark" else "Bookmark right",
+                        tint = if (isBookmarked) CareviaPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(

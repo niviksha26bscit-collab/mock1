@@ -6,10 +6,12 @@ import com.carevia.app.data.model.CareProvider
 import com.carevia.app.data.model.CareReminder
 import com.carevia.app.data.model.CareSummary
 import com.carevia.app.data.model.FeaturedRight
+import com.carevia.app.data.model.GovernmentScheme
 import com.carevia.app.data.model.IndianLawGuide
 import com.carevia.app.data.model.LegalCategory
 import com.carevia.app.data.model.LegalDetailPage
 import com.carevia.app.data.model.LegalReference
+import com.carevia.app.data.model.QuizQuestion
 import com.carevia.app.data.model.SeniorCitizenRight
 
 interface CareviaRepository {
@@ -21,6 +23,8 @@ interface CareviaRepository {
     fun getSeniorCitizenRights(): List<SeniorCitizenRight>
     fun getIndianLawGuides(): List<IndianLawGuide>
     fun getLegalDetailPages(): List<LegalDetailPage>
+    fun getQuizQuestions(): List<QuizQuestion>
+    fun getGovernmentSchemes(): List<GovernmentScheme>
 }
 
 class FakeCareviaRepository : CareviaRepository {
@@ -646,6 +650,264 @@ class FakeCareviaRepository : CareviaRepository {
         ),
     )
 
+    private val sampleQuizQuestions = listOf(
+        QuizQuestion(
+            id = "q-1",
+            topicTag = "MWPSC Act, 2007",
+            question = "Which Indian law gives parents and senior citizens (60+) the right to claim maintenance from adult children or heirs?",
+            options = listOf(
+                "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+                "Motor Vehicles Act, 1988",
+                "Consumer Protection Act, 1986",
+                "Indian Contract Act, 1872",
+            ),
+            correctOptionIndex = 0,
+            explanation = "The Maintenance and Welfare of Parents and Senior Citizens Act, 2007 sets up Maintenance Tribunals so seniors can claim fair support for food, shelter, and healthcare.",
+        ),
+        QuizQuestion(
+            id = "q-2",
+            topicTag = "Helplines",
+            question = "What is the National Helpline number for Senior Citizens (Elder Line) in India?",
+            options = listOf("1098", "14567", "100", "1075"),
+            correctOptionIndex = 1,
+            explanation = "Elder Line (14567) is India's national toll-free helpline offering guidance, emotional support, and legal/rescue assistance for senior citizens.",
+        ),
+        QuizQuestion(
+            id = "q-3",
+            topicTag = "Property Rights",
+            question = "Under Section 23 of the MWPSC Act, 2007, what can a senior citizen do if property was gifted on the condition of care and that care is refused?",
+            options = listOf(
+                "Nothing can be done once signed",
+                "Wait 10 years before complaining",
+                "Apply to the Tribunal to declare the transfer void",
+                "Pay a fine to the recipient",
+            ),
+            correctOptionIndex = 2,
+            explanation = "If a property transfer includes a condition to provide basic amenities and care—and the recipient refuses—the Maintenance Tribunal can declare the transfer void.",
+        ),
+        QuizQuestion(
+            id = "q-4",
+            topicTag = "Cyber Safety",
+            question = "Someone calls claiming to be from your bank and asks for your 6-digit OTP to stop your account from being blocked. What should you do?",
+            options = listOf(
+                "Share the OTP quickly so the account stays open",
+                "Hang up immediately and never share your OTP",
+                "Send your ATM PIN instead of the OTP",
+                "Install a screen-sharing app they suggest",
+            ),
+            correctOptionIndex = 1,
+            explanation = "Real banks and officials never ask for your OTP, PIN, or password over a phone call. Hang up immediately and report suspicious fraud on helpline 1930.",
+        ),
+        QuizQuestion(
+            id = "q-5",
+            topicTag = "Free Legal Aid",
+            question = "Which national authority provides free legal advice and representation to eligible citizens in India?",
+            options = listOf("TRAI", "NALSA (Helpline 15100)", "RBI", "SEBI"),
+            correctOptionIndex = 1,
+            explanation = "The National Legal Services Authority (NALSA) and District Legal Services Authorities (DLSA) offer free legal guidance and Lok Adalat dispute resolution.",
+        ),
+        QuizQuestion(
+            id = "q-6",
+            topicTag = "Healthcare Rights",
+            question = "Before a non-emergency medical procedure, what right do you have as a patient?",
+            options = listOf(
+                "To have risks, benefits, and alternatives explained clearly (Informed Consent)",
+                "To sign without asking any questions",
+                "Only family members may hear the doctor's explanation",
+                "You cannot request a second opinion",
+            ),
+            correctOptionIndex = 0,
+            explanation = "Informed consent means your doctor must explain treatment options, risks, and benefits in plain language—and you are free to ask questions or seek a second opinion.",
+        ),
+        QuizQuestion(
+            id = "q-7",
+            topicTag = "Cyber Safety",
+            question = "Which helpline number should you call right away in India to report online financial or UPI fraud?",
+            options = listOf("1930", "1444", "1800", "1111"),
+            correctOptionIndex = 0,
+            explanation = "Helpline 1930 is the National Cyber Crime Reporting Helpline. Calling quickly helps authorities try to freeze stolen funds before they are withdrawn.",
+        ),
+        QuizQuestion(
+            id = "q-8",
+            topicTag = "Pensions",
+            question = "What simple annual step helps pensioners keep their monthly payouts active without interruption?",
+            options = listOf(
+                "Closing the bank account every year",
+                "Submitting an annual Life Certificate (Jeevan Pramaan)",
+                "Changing nominees every month",
+                "Avoiding bank statements",
+            ),
+            correctOptionIndex = 1,
+            explanation = "Submitting your annual Life Certificate (including digitally via Jeevan Pramaan) confirms pension continuity and prevents delayed payouts.",
+        ),
+    )
+
+    private val sampleGovernmentSchemes = listOf(
+        GovernmentScheme(
+            id = "scheme-ignoaps",
+            title = "Indira Gandhi National Old Age Pension Scheme",
+            shortCode = "IGNOAPS",
+            categoryTag = "Monthly Pension",
+            ministry = "Ministry of Rural Development (NSAP)",
+            summary = "Provides monthly financial pension assistance to senior citizens aged 60 and above who belong to eligible Below Poverty Line (BPL) households.",
+            eligibility = "Indian citizens aged 60+ meeting BPL / state eligibility criteria.",
+            keyBenefits = listOf(
+                "Regular monthly central pension support with additional top-ups provided by many states.",
+                "Higher monthly rate applies for beneficiaries aged 80 years and above.",
+                "Direct benefit transfer into the beneficiary's bank or post office account.",
+            ),
+            howToApply = "Apply through your local Gram Panchayat, Municipal office, or state social welfare portal with age proof, Aadhaar, and bank details.",
+            references = listOf(
+                LegalReference(
+                    label = "NSAP Official Portal",
+                    source = "National Social Assistance Programme, Govt. of India",
+                    url = "https://nsap.nic.in/",
+                ),
+            ),
+        ),
+        GovernmentScheme(
+            id = "scheme-pmjay",
+            title = "Ayushman Bharat — Pradhan Mantri Jan Arogya Yojana",
+            shortCode = "AB-PMJAY",
+            categoryTag = "Healthcare",
+            ministry = "National Health Authority (MoHFW)",
+            summary = "India's flagship public health assurance scheme providing cashless hospitalization coverage at empanelled public and private hospitals.",
+            eligibility = "Eligible families and senior citizens covered under current AB-PMJAY guidelines (verify latest eligibility on the official portal).",
+            keyBenefits = listOf(
+                "Cashless secondary and tertiary inpatient care coverage.",
+                "Covers pre-existing conditions and follow-up hospitalization expenses as per scheme rules.",
+                "Access to a nationwide network of empanelled hospitals.",
+            ),
+            howToApply = "Check eligibility online at pmjay.gov.in or visit a nearby empanelled hospital / Common Service Centre (CSC) with ID proof.",
+            helplineNote = "AB-PMJAY Helpline: 14555",
+            references = listOf(
+                LegalReference(
+                    label = "PM-JAY Official Portal",
+                    source = "National Health Authority, Govt. of India",
+                    url = "https://pmjay.gov.in/",
+                ),
+            ),
+        ),
+        GovernmentScheme(
+            id = "scheme-scss",
+            title = "Senior Citizen Savings Scheme",
+            shortCode = "SCSS",
+            categoryTag = "Savings & Income",
+            ministry = "Ministry of Finance (India Post & Banks)",
+            summary = "A government-backed savings scheme designed to offer safe, regular quarterly interest income for senior citizens and eligible retirees.",
+            eligibility = "Resident Indian citizens aged 60+ (or 55+ / 50+ for eligible retired employees under scheme rules).",
+            keyBenefits = listOf(
+                "Backed by the Government of India for high capital safety.",
+                "Predictable quarterly interest payouts directly to your linked account.",
+                "Available at post offices and authorized public/private sector banks.",
+            ),
+            howToApply = "Open an SCSS account at your nearest post office or authorized bank branch with KYC documents, age proof, and nominee details.",
+            references = listOf(
+                LegalReference(
+                    label = "India Post — Savings Schemes",
+                    source = "Department of Posts, Govt. of India",
+                    url = "https://www.indiapost.gov.in/",
+                ),
+            ),
+        ),
+        GovernmentScheme(
+            id = "scheme-rvy",
+            title = "Rashtriya Vayoshri Yojana",
+            shortCode = "RVY",
+            categoryTag = "Assistive Devices",
+            ministry = "Ministry of Social Justice & Empowerment",
+            summary = "Supplies free physical aids and assistive living devices to senior citizens with age-related disabilities from eligible households.",
+            eligibility = "Senior citizens aged 60+ belonging to BPL or eligible low-income categories experiencing age-related disabilities.",
+            keyBenefits = listOf(
+                "Provides walking sticks, walkers, wheelchairs, hearing aids, spectacles, and dentures.",
+                "Devices are distributed through organized assessment camps.",
+                "Includes guidance and after-care support where applicable.",
+            ),
+            howToApply = "Contact your District Social Welfare Officer or check upcoming camp schedules via the Ministry portal or Elder Line.",
+            helplineNote = "Elder Line: 14567",
+            references = listOf(
+                LegalReference(
+                    label = "Ministry of Social Justice & Empowerment",
+                    source = "Govt. of India",
+                    url = "https://socialjustice.gov.in/",
+                ),
+            ),
+        ),
+        GovernmentScheme(
+            id = "scheme-avyay",
+            title = "Atal Vayo Abhyuday Yojana",
+            shortCode = "AVYAY",
+            categoryTag = "Shelter & Care",
+            ministry = "Ministry of Social Justice & Empowerment",
+            summary = "An umbrella initiative supporting senior citizen homes, day-care centres, geriatric healthcare awareness, and the national Elder Line.",
+            eligibility = "Senior citizens across India seeking care homes, helpline support, or community wellness programs.",
+            keyBenefits = listOf(
+                "Supports Integrated Programme for Senior Citizens (homes, nutrition, and basic healthcare).",
+                "Funds Elder Line (14567) for toll-free information, guidance, and rescue support.",
+                "Encourages active ageing, intergenerational bonding, and dignity.",
+            ),
+            howToApply = "Call Elder Line (14567) or visit the Ministry portal for state-wise supported homes and programs.",
+            helplineNote = "Elder Line: 14567",
+            references = listOf(
+                LegalReference(
+                    label = "Ministry of Social Justice & Empowerment",
+                    source = "Govt. of India",
+                    url = "https://socialjustice.gov.in/",
+                ),
+            ),
+        ),
+        GovernmentScheme(
+            id = "scheme-jeevan-pramaan",
+            title = "Jeevan Pramaan (Digital Life Certificate)",
+            shortCode = "DLC",
+            categoryTag = "Pensions",
+            ministry = "Dept. of Pension & Pensioners' Welfare",
+            summary = "Allows pensioners to submit their mandatory annual Life Certificate digitally without having to visit the bank or pension office in person.",
+            eligibility = "Central, state, and other eligible pensioners receiving pension through participating agencies.",
+            keyBenefits = listOf(
+                "Saves travel and standing in queues every year.",
+                "Biometric / face authentication options available at CSCs, banks, and mobile apps.",
+                "Instant SMS confirmation and downloadable certificate ID.",
+            ),
+            howToApply = "Generate your Digital Life Certificate via the official Jeevan Pramaan portal, nearby CSC, or your bank's doorstep service.",
+            references = listOf(
+                LegalReference(
+                    label = "Jeevan Pramaan Official Portal",
+                    source = "Govt. of India",
+                    url = "https://jeevanpramaan.gov.in/",
+                ),
+                LegalReference(
+                    label = "Pensioners' Portal",
+                    source = "Dept. of Pension & Pensioners' Welfare",
+                    url = "https://pensionersportal.gov.in/",
+                ),
+            ),
+        ),
+        GovernmentScheme(
+            id = "scheme-nalsa",
+            title = "NALSA Free Legal Aid for Senior Citizens",
+            shortCode = "NALSA",
+            categoryTag = "Legal Support",
+            ministry = "National Legal Services Authority",
+            summary = "Offers free legal advice, document drafting, and representation through District Legal Services Authorities (DLSA) and Lok Adalats.",
+            eligibility = "Senior citizens qualifying under NALSA/State Legal Services Authority criteria.",
+            keyBenefits = listOf(
+                "Free guidance from panel lawyers on maintenance, property, and pension issues.",
+                "No court fee for amicable dispute settlement through Lok Adalats.",
+                "Toll-free legal aid helpline available across India.",
+            ),
+            howToApply = "Call 15100 or visit your nearest District Legal Services Authority office with relevant documents.",
+            helplineNote = "NALSA Free Legal Aid Helpline: 15100",
+            references = listOf(
+                LegalReference(
+                    label = "NALSA Official Portal",
+                    source = "National Legal Services Authority",
+                    url = "https://nalsa.gov.in/",
+                ),
+            ),
+        ),
+    )
+
     override fun getCareSummary(): CareSummary = CareSummary(
         patientName = "Alex",
         upcomingCount = sampleAppointments.count { it.status == AppointmentStatus.UPCOMING },
@@ -665,4 +927,8 @@ class FakeCareviaRepository : CareviaRepository {
     override fun getIndianLawGuides(): List<IndianLawGuide> = sampleIndianLawGuides
 
     override fun getLegalDetailPages(): List<LegalDetailPage> = sampleLegalDetailPages
+
+    override fun getQuizQuestions(): List<QuizQuestion> = sampleQuizQuestions
+
+    override fun getGovernmentSchemes(): List<GovernmentScheme> = sampleGovernmentSchemes
 }

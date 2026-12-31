@@ -55,6 +55,29 @@ data class LegalDetailPage(
     val references: List<LegalReference> = emptyList(),
 )
 
+data class QuizQuestion(
+    val id: String,
+    val topicTag: String,
+    val question: String,
+    val options: List<String>,
+    val correctOptionIndex: Int,
+    val explanation: String,
+)
+
+data class GovernmentScheme(
+    val id: String,
+    val title: String,
+    val shortCode: String,
+    val categoryTag: String,
+    val ministry: String,
+    val summary: String,
+    val eligibility: String,
+    val keyBenefits: List<String>,
+    val howToApply: String,
+    val helplineNote: String? = null,
+    val references: List<LegalReference>,
+)
+
 data class FeaturedRight(
     val id: String,
     val categoryId: String,

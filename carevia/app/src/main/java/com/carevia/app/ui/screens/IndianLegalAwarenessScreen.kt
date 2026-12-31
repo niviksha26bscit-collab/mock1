@@ -21,7 +21,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.Balance
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ExpandLess
@@ -54,6 +56,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.carevia.app.data.bookmarks.BookmarkManager
 import com.carevia.app.data.model.IndianLawGuide
 import com.carevia.app.data.model.LegalReference
 import com.carevia.app.ui.components.CareviaCard
@@ -66,6 +69,8 @@ import com.carevia.app.ui.theme.CareviaTheme
 @Composable
 fun IndianLegalAwarenessScreen(
     laws: List<IndianLawGuide>,
+    bookmarkedIds: Set<String> = emptySet(),
+    onToggleBookmark: (String) -> Unit = {},
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
@@ -201,9 +206,12 @@ fun IndianLegalAwarenessScreen(
             }
         } else {
             filteredLaws.forEach { law ->
+                val bookmarkKey = BookmarkManager.keyForIndianLaw(law.id)
                 IndianLawCard(
                     law = law,
                     isExpanded = expandedId == law.id || query.isNotEmpty(),
+                    isBookmarked = bookmarkKey in bookmarkedIds,
+                    onToggleBookmark = { onToggleBookmark(bookmarkKey) },
                     onToggle = {
                         expandedId = if (expandedId == law.id) null else law.id
                     },
@@ -249,6 +257,8 @@ fun IndianLegalAwarenessScreen(
 private fun IndianLawCard(
     law: IndianLawGuide,
     isExpanded: Boolean,
+    isBookmarked: Boolean,
+    onToggleBookmark: () -> Unit,
     onToggle: () -> Unit,
     onOpenReference: (String) -> Unit,
 ) {
@@ -305,6 +315,13 @@ private fun IndianLawCard(
                         text = law.officialName,
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                IconButton(onClick = onToggleBookmark) {
+                    Icon(
+                        imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                        contentDescription = if (isBookmarked) "Remove bookmark" else "Bookmark law or scheme",
+                        tint = if (isBookmarked) CareviaPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(

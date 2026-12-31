@@ -21,9 +21,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Balance
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ExpandLess
@@ -57,6 +59,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.carevia.app.data.bookmarks.BookmarkManager
 import com.carevia.app.data.model.LegalCategory
 import com.carevia.app.ui.components.CareviaCard
 import com.carevia.app.ui.theme.CareviaPrimary
@@ -68,6 +71,8 @@ import com.carevia.app.ui.theme.CareviaTheme
 @Composable
 fun LegalCategoriesScreen(
     categories: List<LegalCategory>,
+    bookmarkedIds: Set<String> = emptySet(),
+    onToggleBookmark: (String) -> Unit = {},
     onOpenCategoryDetail: (String) -> Unit = {},
     onBack: () -> Unit = {},
     modifier: Modifier = Modifier,
@@ -202,9 +207,12 @@ fun LegalCategoriesScreen(
             }
         } else {
             filteredCategories.forEach { category ->
+                val bookmarkKey = BookmarkManager.keyForCategory(category.id)
                 LegalCategoryDetailCard(
                     category = category,
                     isExpanded = expandedId == category.id || query.isNotEmpty(),
+                    isBookmarked = bookmarkKey in bookmarkedIds,
+                    onToggleBookmark = { onToggleBookmark(bookmarkKey) },
                     onToggle = {
                         expandedId = if (expandedId == category.id) null else category.id
                     },
@@ -248,6 +256,8 @@ fun LegalCategoriesScreen(
 private fun LegalCategoryDetailCard(
     category: LegalCategory,
     isExpanded: Boolean,
+    isBookmarked: Boolean,
+    onToggleBookmark: () -> Unit,
     onToggle: () -> Unit,
     onOpenDetail: () -> Unit,
 ) {
@@ -308,6 +318,13 @@ private fun LegalCategoryDetailCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 2.dp),
+                    )
+                }
+                IconButton(onClick = onToggleBookmark) {
+                    Icon(
+                        imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                        contentDescription = if (isBookmarked) "Remove bookmark" else "Bookmark category",
+                        tint = if (isBookmarked) CareviaPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
                 Icon(

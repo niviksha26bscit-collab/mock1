@@ -15,14 +15,18 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.carevia.app.data.bookmarks.BookmarkManager
 import com.carevia.app.ui.screens.AppointmentsScreen
+import com.carevia.app.ui.screens.BookmarksScreen
 import com.carevia.app.ui.screens.ForgotPasswordScreen
+import com.carevia.app.ui.screens.GovernmentSchemesScreen
 import com.carevia.app.ui.screens.HomeScreen
 import com.carevia.app.ui.screens.IndianLegalAwarenessScreen
 import com.carevia.app.ui.screens.LegalCategoriesScreen
 import com.carevia.app.ui.screens.LegalDetailScreen
 import com.carevia.app.ui.screens.LoginScreen
 import com.carevia.app.ui.screens.ProfileScreen
+import com.carevia.app.ui.screens.QuizScreen
 import com.carevia.app.ui.screens.RegisterScreen
 import com.carevia.app.ui.screens.RemindersScreen
 import com.carevia.app.ui.screens.SeniorCitizenRightsScreen
@@ -133,6 +137,8 @@ fun CareviaNavHost(
                 summary = uiState.summary,
                 legalCategories = uiState.legalCategories,
                 featuredRights = uiState.featuredRights,
+                bookmarkedIds = uiState.bookmarkedIds,
+                onToggleBookmark = viewModel::toggleBookmark,
                 onViewAppointments = {
                     navController.navigate(CareviaRoute.Appointments.route) {
                         popUpTo(CareviaRoute.Home.route) { saveState = true }
@@ -174,6 +180,67 @@ fun CareviaNavHost(
                         launchSingleTop = true
                     }
                 },
+                onViewBookmarks = {
+                    navController.navigate(CareviaRoute.Bookmarks.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onViewQuiz = {
+                    navController.navigate(CareviaRoute.Quiz.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onViewGovernmentSchemes = {
+                    navController.navigate(CareviaRoute.GovernmentSchemes.route) {
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+        composable(CareviaRoute.GovernmentSchemes.route) {
+            GovernmentSchemesScreen(
+                schemes = uiState.governmentSchemes,
+                bookmarkedIds = uiState.bookmarkedIds,
+                onToggleBookmark = viewModel::toggleBookmark,
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(CareviaRoute.Quiz.route) {
+            QuizScreen(
+                questions = uiState.quizQuestions,
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(CareviaRoute.Bookmarks.route) {
+            BookmarksScreen(
+                bookmarkedIds = uiState.bookmarkedIds,
+                featuredRights = uiState.featuredRights,
+                seniorCitizenRights = uiState.seniorCitizenRights,
+                indianLawGuides = uiState.indianLawGuides,
+                governmentSchemes = uiState.governmentSchemes,
+                legalCategories = uiState.legalCategories,
+                onToggleBookmark = viewModel::toggleBookmark,
+                onOpenSeniorRights = {
+                    navController.navigate(CareviaRoute.SeniorRights.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onOpenIndianLaws = {
+                    navController.navigate(CareviaRoute.IndianLegalAwareness.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onOpenSchemes = {
+                    navController.navigate(CareviaRoute.GovernmentSchemes.route) {
+                        launchSingleTop = true
+                    }
+                },
+                onOpenLegalDetail = { categoryId ->
+                    navController.navigate(CareviaRoute.LegalDetail.createRoute(categoryId)) {
+                        launchSingleTop = true
+                    }
+                },
+                onBack = { navController.popBackStack() },
             )
         }
         composable(
@@ -184,8 +251,11 @@ fun CareviaNavHost(
             val page = uiState.legalDetailPages.firstOrNull { it.categoryId == categoryId }
                 ?: uiState.legalDetailPages.firstOrNull()
             if (page != null) {
+                val pageKey = BookmarkManager.keyForCategory(page.categoryId)
                 LegalDetailScreen(
                     page = page,
+                    isBookmarked = pageKey in uiState.bookmarkedIds,
+                    onToggleBookmark = { viewModel.toggleBookmark(pageKey) },
                     onBack = { navController.popBackStack() },
                 )
             }
@@ -193,12 +263,16 @@ fun CareviaNavHost(
         composable(CareviaRoute.IndianLegalAwareness.route) {
             IndianLegalAwarenessScreen(
                 laws = uiState.indianLawGuides,
+                bookmarkedIds = uiState.bookmarkedIds,
+                onToggleBookmark = viewModel::toggleBookmark,
                 onBack = { navController.popBackStack() },
             )
         }
         composable(CareviaRoute.LegalCategories.route) {
             LegalCategoriesScreen(
                 categories = uiState.legalCategories,
+                bookmarkedIds = uiState.bookmarkedIds,
+                onToggleBookmark = viewModel::toggleBookmark,
                 onOpenCategoryDetail = { categoryId ->
                     navController.navigate(CareviaRoute.LegalDetail.createRoute(categoryId)) {
                         launchSingleTop = true
@@ -210,6 +284,8 @@ fun CareviaNavHost(
         composable(CareviaRoute.SeniorRights.route) {
             SeniorCitizenRightsScreen(
                 rights = uiState.seniorCitizenRights,
+                bookmarkedIds = uiState.bookmarkedIds,
+                onToggleBookmark = viewModel::toggleBookmark,
                 onBack = { navController.popBackStack() },
             )
         }

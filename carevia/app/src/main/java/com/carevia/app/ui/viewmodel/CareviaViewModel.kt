@@ -6,6 +6,7 @@ import com.carevia.app.data.auth.AccountSettings
 import com.carevia.app.data.auth.AuthManager
 import com.carevia.app.data.auth.AuthResult
 import com.carevia.app.data.auth.PasswordResetRequestResult
+import com.carevia.app.data.bookmarks.BookmarkManager
 import com.carevia.app.data.repository.CareviaRepository
 import com.carevia.app.data.repository.FakeCareviaRepository
 import com.carevia.app.ui.state.CareviaUiState
@@ -20,6 +21,7 @@ class CareviaViewModel(
 
     private val repository: CareviaRepository = FakeCareviaRepository()
     private val authManager: AuthManager = AuthManager(application)
+    private val bookmarkManager: BookmarkManager = BookmarkManager(application)
 
     private val initialSession = authManager.getSession()
     private val initialSummary = repository.getCareSummary()
@@ -39,6 +41,9 @@ class CareviaViewModel(
             seniorCitizenRights = repository.getSeniorCitizenRights(),
             indianLawGuides = repository.getIndianLawGuides(),
             legalDetailPages = repository.getLegalDetailPages(),
+            quizQuestions = repository.getQuizQuestions(),
+            governmentSchemes = repository.getGovernmentSchemes(),
+            bookmarkedIds = bookmarkManager.getBookmarkedIds(),
         ),
     )
     val uiState: StateFlow<CareviaUiState> = _uiState.asStateFlow()
@@ -212,5 +217,10 @@ class CareviaViewModel(
         val updated = transform(_uiState.value.accountSettings)
         authManager.saveAccountSettings(email, updated)
         _uiState.update { it.copy(accountSettings = updated) }
+    }
+
+    fun toggleBookmark(bookmarkKey: String) {
+        val updated = bookmarkManager.toggleBookmark(bookmarkKey)
+        _uiState.update { it.copy(bookmarkedIds = updated) }
     }
 }
