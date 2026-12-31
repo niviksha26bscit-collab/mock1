@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9c5248a] - 2026-12-31 13:02:21 IST
+
+- **Progression**: `36124b4` --> `1fe8e58` --> `9c5248a`
+- **Old Commit Hash**: `36124b4`
+- **New Commit Hash**: `9c5248a`
+- **Timestamp (IST)**: `2026-12-31 13:02:21 IST`
+- **Commit Message**: `add senior citizen rights screen with plain language explanations`
+
+### Progression Summary
+Added the SeniorCitizenRight model and seeded 6 plain-language rights topics in CareviaRepository.
+Exposed seniorCitizenRights through CareviaUiState and CareviaViewModel for reactive display.
+Created SeniorCitizenRightsScreen with large readable typography, search, expandable cards, checklists, helpful tips, and an awareness notice.
+Added CareviaRoute.SeniorRights and linked it from the HomeScreen quick access card and Senior Rights category card.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-00-05.log (4.9 KB) records the prompt 12 request for explaining senior citizens' legal rights in simple, understandable language.
+A newer log file, 2026-12-31__13-01-09.log (1 byte), is currently empty at the start of the commit step.
+The committed changes match the prompt 12 implementation across carevia/ with the Senior Rights screen and Home Dashboard wiring.
+All keylogger log files remain untracked and unstaged outside the repository commit.
+
+---
+
 ## [36124b4] - 2026-12-31 12:57:58 IST
 
 - **Progression**: `c2aab72` --> `36124b4`
