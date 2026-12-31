@@ -7,6 +7,7 @@ import com.carevia.app.ui.state.CareviaUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 class CareviaViewModel(
     private val repository: CareviaRepository = FakeCareviaRepository(),
@@ -16,7 +17,26 @@ class CareviaViewModel(
         CareviaUiState(
             summary = repository.getCareSummary(),
             appointments = repository.getAppointments(),
+            reminders = repository.getReminders(),
         ),
     )
     val uiState: StateFlow<CareviaUiState> = _uiState.asStateFlow()
+
+    fun toggleReminder(reminderId: String) {
+        _uiState.update { state ->
+            val updatedReminders = state.reminders.map { reminder ->
+                if (reminder.id == reminderId) {
+                    reminder.copy(isCompleted = !reminder.isCompleted)
+                } else {
+                    reminder
+                }
+            }
+            state.copy(
+                reminders = updatedReminders,
+                summary = state.summary.copy(
+                    activeReminders = updatedReminders.count { !it.isCompleted },
+                ),
+            )
+        }
+    }
 }

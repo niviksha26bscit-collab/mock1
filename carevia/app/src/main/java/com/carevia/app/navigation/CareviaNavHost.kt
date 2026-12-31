@@ -3,6 +3,8 @@ package com.carevia.app.navigation
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -14,6 +16,7 @@ import androidx.navigation.compose.composable
 import com.carevia.app.ui.screens.AppointmentsScreen
 import com.carevia.app.ui.screens.HomeScreen
 import com.carevia.app.ui.screens.ProfileScreen
+import com.carevia.app.ui.screens.RemindersScreen
 import com.carevia.app.ui.screens.SplashScreen
 import com.carevia.app.ui.viewmodel.CareviaViewModel
 
@@ -29,8 +32,14 @@ fun CareviaNavHost(
         navController = navController,
         startDestination = CareviaRoute.Splash.route,
         modifier = modifier,
-        enterTransition = { fadeIn(animationSpec = tween(350)) },
-        exitTransition = { fadeOut(animationSpec = tween(350)) },
+        enterTransition = {
+            fadeIn(animationSpec = tween(280)) +
+                slideInHorizontally(animationSpec = tween(280)) { it / 16 }
+        },
+        exitTransition = {
+            fadeOut(animationSpec = tween(220)) +
+                slideOutHorizontally(animationSpec = tween(220)) { -it / 16 }
+        },
     ) {
         composable(CareviaRoute.Splash.route) {
             SplashScreen(
@@ -48,13 +57,21 @@ fun CareviaNavHost(
                 summary = uiState.summary,
                 onViewAppointments = {
                     navController.navigate(CareviaRoute.Appointments.route) {
+                        popUpTo(CareviaRoute.Home.route) { saveState = true }
                         launchSingleTop = true
+                        restoreState = true
                     }
                 },
             )
         }
         composable(CareviaRoute.Appointments.route) {
             AppointmentsScreen(appointments = uiState.appointments)
+        }
+        composable(CareviaRoute.Reminders.route) {
+            RemindersScreen(
+                reminders = uiState.reminders,
+                onToggleReminder = viewModel::toggleReminder,
+            )
         }
         composable(CareviaRoute.Profile.route) {
             ProfileScreen(patientName = uiState.summary.patientName)

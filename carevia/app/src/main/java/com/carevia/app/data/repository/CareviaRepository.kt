@@ -3,11 +3,13 @@ package com.carevia.app.data.repository
 import com.carevia.app.data.model.AppointmentStatus
 import com.carevia.app.data.model.CareAppointment
 import com.carevia.app.data.model.CareProvider
+import com.carevia.app.data.model.CareReminder
 import com.carevia.app.data.model.CareSummary
 
 interface CareviaRepository {
     fun getCareSummary(): CareSummary
     fun getAppointments(): List<CareAppointment>
+    fun getReminders(): List<CareReminder>
 }
 
 class FakeCareviaRepository : CareviaRepository {
@@ -36,11 +38,37 @@ class FakeCareviaRepository : CareviaRepository {
         ),
     )
 
+    private val sampleReminders = listOf(
+        CareReminder(
+            id = "rem-1",
+            title = "Morning Blood Pressure Medication",
+            dosageOrDetail = "1 tablet with water",
+            timeLabel = "8:00 AM",
+            isCompleted = true,
+        ),
+        CareReminder(
+            id = "rem-2",
+            title = "Vitamin D Supplement",
+            dosageOrDetail = "1 capsule after lunch",
+            timeLabel = "1:00 PM",
+            isCompleted = false,
+        ),
+        CareReminder(
+            id = "rem-3",
+            title = "Evening Walk",
+            dosageOrDetail = "20 minutes light walk",
+            timeLabel = "5:30 PM",
+            isCompleted = false,
+        ),
+    )
+
     override fun getCareSummary(): CareSummary = CareSummary(
         patientName = "Alex",
         upcomingCount = sampleAppointments.count { it.status == AppointmentStatus.UPCOMING },
-        activeReminders = 3,
+        activeReminders = sampleReminders.count { !it.isCompleted },
     )
 
     override fun getAppointments(): List<CareAppointment> = sampleAppointments
+
+    override fun getReminders(): List<CareReminder> = sampleReminders
 }

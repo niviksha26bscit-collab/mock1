@@ -20,6 +20,14 @@ data class CareAppointment(
     val status: AppointmentStatus = AppointmentStatus.UPCOMING,
 )
 
+data class CareReminder(
+    val id: String,
+    val title: String,
+    val dosageOrDetail: String,
+    val timeLabel: String,
+    val isCompleted: Boolean = false,
+)
+
 data class CareSummary(
     val patientName: String,
     val upcomingCount: Int,
