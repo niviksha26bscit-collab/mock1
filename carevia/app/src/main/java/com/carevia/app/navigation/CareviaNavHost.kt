@@ -17,6 +17,7 @@ import com.carevia.app.ui.screens.AppointmentsScreen
 import com.carevia.app.ui.screens.HomeScreen
 import com.carevia.app.ui.screens.LoginScreen
 import com.carevia.app.ui.screens.ProfileScreen
+import com.carevia.app.ui.screens.RegisterScreen
 import com.carevia.app.ui.screens.RemindersScreen
 import com.carevia.app.ui.screens.SplashScreen
 import com.carevia.app.ui.viewmodel.CareviaViewModel
@@ -61,6 +62,26 @@ fun CareviaNavHost(
                             inclusive = true
                         }
                     }
+                },
+                onNavigateToRegister = {
+                    navController.navigate(CareviaRoute.Register.route) {
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+        composable(CareviaRoute.Register.route) {
+            RegisterScreen(
+                onRegisterSuccess = { fullName ->
+                    viewModel.updatePatientName(fullName)
+                    navController.navigate(CareviaRoute.Home.route) {
+                        popUpTo(CareviaRoute.Login.route) {
+                            inclusive = true
+                        }
+                    }
+                },
+                onNavigateToLogin = {
+                    navController.popBackStack()
                 },
             )
         }

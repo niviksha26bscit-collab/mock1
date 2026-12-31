@@ -22,6 +22,12 @@ class CareviaViewModel(
     )
     val uiState: StateFlow<CareviaUiState> = _uiState.asStateFlow()
 
+    fun updatePatientName(name: String) {
+        _uiState.update { state ->
+            state.copy(summary = state.summary.copy(patientName = name))
+        }
+    }
+
     fun toggleReminder(reminderId: String) {
         _uiState.update { state ->
             val updatedReminders = state.reminders.map { reminder ->
