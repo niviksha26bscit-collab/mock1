@@ -1,5 +1,8 @@
 package com.carevia.app.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -11,6 +14,7 @@ import androidx.navigation.compose.composable
 import com.carevia.app.ui.screens.AppointmentsScreen
 import com.carevia.app.ui.screens.HomeScreen
 import com.carevia.app.ui.screens.ProfileScreen
+import com.carevia.app.ui.screens.SplashScreen
 import com.carevia.app.ui.viewmodel.CareviaViewModel
 
 @Composable
@@ -23,9 +27,22 @@ fun CareviaNavHost(
 
     NavHost(
         navController = navController,
-        startDestination = CareviaRoute.Home.route,
+        startDestination = CareviaRoute.Splash.route,
         modifier = modifier,
+        enterTransition = { fadeIn(animationSpec = tween(350)) },
+        exitTransition = { fadeOut(animationSpec = tween(350)) },
     ) {
+        composable(CareviaRoute.Splash.route) {
+            SplashScreen(
+                onFinished = {
+                    navController.navigate(CareviaRoute.Home.route) {
+                        popUpTo(CareviaRoute.Splash.route) {
+                            inclusive = true
+                        }
+                    }
+                },
+            )
+        }
         composable(CareviaRoute.Home.route) {
             HomeScreen(
                 summary = uiState.summary,

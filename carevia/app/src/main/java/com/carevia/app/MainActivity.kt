@@ -27,33 +27,36 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
                 val backStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = backStackEntry?.destination?.route
+                val showBottomBar = currentRoute != CareviaRoute.Splash.route
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     bottomBar = {
-                        NavigationBar {
-                            CareviaRoute.bottomNavItems.forEach { destination ->
-                                NavigationBarItem(
-                                    selected = currentRoute == destination.route,
-                                    onClick = {
-                                        navController.navigate(destination.route) {
-                                            popUpTo(CareviaRoute.Home.route) {
-                                                saveState = true
+                        if (showBottomBar) {
+                            NavigationBar {
+                                CareviaRoute.bottomNavItems.forEach { destination ->
+                                    NavigationBarItem(
+                                        selected = currentRoute == destination.route,
+                                        onClick = {
+                                            navController.navigate(destination.route) {
+                                                popUpTo(CareviaRoute.Home.route) {
+                                                    saveState = true
+                                                }
+                                                launchSingleTop = true
+                                                restoreState = true
                                             }
-                                            launchSingleTop = true
-                                            restoreState = true
-                                        }
-                                    },
-                                    icon = {},
-                                    label = { Text(destination.label) },
-                                )
+                                        },
+                                        icon = {},
+                                        label = { Text(destination.label) },
+                                    )
+                                }
                             }
                         }
                     },
                 ) { innerPadding ->
                     CareviaNavHost(
                         navController = navController,
-                        modifier = Modifier.padding(innerPadding),
+                        modifier = if (showBottomBar) Modifier.padding(innerPadding) else Modifier,
                     )
                 }
             }
