@@ -49,3 +49,12 @@ data class FeaturedRight(
     val summary: String,
     val keyTakeaways: List<String>,
 )
+
+data class SeniorCitizenRight(
+    val id: String,
+    val title: String,
+    val shortSummary: String,
+    val simpleExplanation: String,
+    val keyPoints: List<String>,
+    val helpfulTip: String,
+)

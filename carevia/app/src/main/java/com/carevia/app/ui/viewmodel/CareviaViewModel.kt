@@ -36,6 +36,7 @@ class CareviaViewModel(
             reminders = repository.getReminders(),
             legalCategories = repository.getLegalCategories(),
             featuredRights = repository.getFeaturedRights(),
+            seniorCitizenRights = repository.getSeniorCitizenRights(),
         ),
     )
     val uiState: StateFlow<CareviaUiState> = _uiState.asStateFlow()

@@ -20,6 +20,7 @@ import com.carevia.app.ui.screens.LoginScreen
 import com.carevia.app.ui.screens.ProfileScreen
 import com.carevia.app.ui.screens.RegisterScreen
 import com.carevia.app.ui.screens.RemindersScreen
+import com.carevia.app.ui.screens.SeniorCitizenRightsScreen
 import com.carevia.app.ui.screens.SplashScreen
 import com.carevia.app.ui.viewmodel.CareviaViewModel
 
@@ -148,6 +149,17 @@ fun CareviaNavHost(
                         restoreState = true
                     }
                 },
+                onViewSeniorRights = {
+                    navController.navigate(CareviaRoute.SeniorRights.route) {
+                        launchSingleTop = true
+                    }
+                },
+            )
+        }
+        composable(CareviaRoute.SeniorRights.route) {
+            SeniorCitizenRightsScreen(
+                rights = uiState.seniorCitizenRights,
+                onBack = { navController.popBackStack() },
             )
         }
         composable(CareviaRoute.Appointments.route) {

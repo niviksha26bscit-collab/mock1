@@ -20,6 +20,7 @@ sealed class CareviaRoute(
     data object Appointments : CareviaRoute(route = "appointments", label = "Visits", icon = Icons.Outlined.CalendarMonth)
     data object Reminders : CareviaRoute(route = "reminders", label = "Reminders", icon = Icons.Outlined.Notifications)
     data object Profile : CareviaRoute(route = "profile", label = "Profile", icon = Icons.Outlined.Person)
+    data object SeniorRights : CareviaRoute(route = "senior_rights", label = "Senior Rights")
 
     companion object {
         val bottomNavItems = listOf(Home, Appointments, Reminders, Profile)

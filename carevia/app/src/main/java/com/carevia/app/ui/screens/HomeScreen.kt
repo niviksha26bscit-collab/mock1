@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Elderly
 import androidx.compose.material.icons.outlined.Gavel
 import androidx.compose.material.icons.outlined.HealthAndSafety
 import androidx.compose.material.icons.outlined.Notifications
@@ -79,6 +80,7 @@ fun HomeScreen(
     onViewAppointments: () -> Unit,
     onViewReminders: () -> Unit = {},
     onViewProfile: () -> Unit = {},
+    onViewSeniorRights: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var searchQuery by rememberSaveable { mutableStateOf("") }
@@ -208,16 +210,13 @@ fun HomeScreen(
                     modifier = Modifier.weight(1f),
                 )
                 QuickAccessCard(
-                    title = "All Rights",
-                    subtitle = "${featuredRights.size} guides",
-                    icon = Icons.Outlined.Balance,
+                    title = "Senior Rights",
+                    subtitle = "Plain-language guide",
+                    icon = Icons.Outlined.Elderly,
                     containerColor = MaterialTheme.colorScheme.surface,
                     contentColor = MaterialTheme.colorScheme.onSurface,
                     hasBorder = true,
-                    onClick = {
-                        selectedCategoryId = null
-                        searchQuery = ""
-                    },
+                    onClick = onViewSeniorRights,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -258,10 +257,14 @@ fun HomeScreen(
                                 category = category,
                                 isSelected = category.id == selectedCategoryId,
                                 onClick = {
-                                    selectedCategoryId = if (selectedCategoryId == category.id) {
-                                        null
+                                    if (category.id == "cat-senior") {
+                                        onViewSeniorRights()
                                     } else {
-                                        category.id
+                                        selectedCategoryId = if (selectedCategoryId == category.id) {
+                                            null
+                                        } else {
+                                            category.id
+                                        }
                                     }
                                 },
                             )
@@ -462,6 +465,7 @@ private fun LegalCategoryCard(
     onClick: () -> Unit,
 ) {
     val icon = when (category.id) {
+        "cat-senior" -> Icons.Outlined.Elderly
         "cat-patient" -> Icons.Outlined.HealthAndSafety
         "cat-privacy" -> Icons.Outlined.Shield
         "cat-insurance" -> Icons.Outlined.ReceiptLong
