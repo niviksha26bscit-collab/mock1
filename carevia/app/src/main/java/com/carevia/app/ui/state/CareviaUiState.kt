@@ -1,10 +1,22 @@
 package com.carevia.app.ui.state
 
+import com.carevia.app.data.auth.AccountSettings
 import com.carevia.app.data.model.CareAppointment
 import com.carevia.app.data.model.CareReminder
 import com.carevia.app.data.model.CareSummary
+import com.carevia.app.data.model.FeaturedRight
+import com.carevia.app.data.model.LegalCategory
 
 data class CareviaUiState(
+    val isLoggedIn: Boolean = false,
+    val currentUserEmail: String = "",
+    val authError: String? = null,
+    val resetEmail: String = "",
+    val resetCodeSent: Boolean = false,
+    val resetMessage: String? = null,
+    val demoResetCode: String? = null,
+    val passwordResetSuccess: Boolean = false,
+    val accountSettings: AccountSettings = AccountSettings(),
     val summary: CareSummary = CareSummary(
         patientName = "",
         upcomingCount = 0,
@@ -12,4 +24,6 @@ data class CareviaUiState(
     ),
     val appointments: List<CareAppointment> = emptyList(),
     val reminders: List<CareReminder> = emptyList(),
+    val legalCategories: List<LegalCategory> = emptyList(),
+    val featuredRights: List<FeaturedRight> = emptyList(),
 )

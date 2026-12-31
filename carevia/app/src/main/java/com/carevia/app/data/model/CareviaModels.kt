@@ -33,3 +33,19 @@ data class CareSummary(
     val upcomingCount: Int,
     val activeReminders: Int,
 )
+
+data class LegalCategory(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val articleCount: Int,
+)
+
+data class FeaturedRight(
+    val id: String,
+    val categoryId: String,
+    val categoryTitle: String,
+    val title: String,
+    val summary: String,
+    val keyTakeaways: List<String>,
+)

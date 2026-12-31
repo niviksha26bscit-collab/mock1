@@ -14,6 +14,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.carevia.app.ui.screens.AppointmentsScreen
+import com.carevia.app.ui.screens.ForgotPasswordScreen
 import com.carevia.app.ui.screens.HomeScreen
 import com.carevia.app.ui.screens.LoginScreen
 import com.carevia.app.ui.screens.ProfileScreen
@@ -46,7 +47,12 @@ fun CareviaNavHost(
         composable(CareviaRoute.Splash.route) {
             SplashScreen(
                 onFinished = {
-                    navController.navigate(CareviaRoute.Login.route) {
+                    val nextRoute = if (uiState.isLoggedIn) {
+                        CareviaRoute.Home.route
+                    } else {
+                        CareviaRoute.Login.route
+                    }
+                    navController.navigate(nextRoute) {
                         popUpTo(CareviaRoute.Splash.route) {
                             inclusive = true
                         }
@@ -56,6 +62,7 @@ fun CareviaNavHost(
         }
         composable(CareviaRoute.Login.route) {
             LoginScreen(
+                onLogin = viewModel::login,
                 onLoginSuccess = {
                     navController.navigate(CareviaRoute.Home.route) {
                         popUpTo(CareviaRoute.Login.route) {
@@ -64,16 +71,43 @@ fun CareviaNavHost(
                     }
                 },
                 onNavigateToRegister = {
+                    viewModel.clearAuthError()
                     navController.navigate(CareviaRoute.Register.route) {
                         launchSingleTop = true
                     }
                 },
+                onNavigateToForgotPassword = {
+                    viewModel.clearPasswordResetState()
+                    navController.navigate(CareviaRoute.ForgotPassword.route) {
+                        launchSingleTop = true
+                    }
+                },
+                authError = uiState.authError,
+                onClearError = viewModel::clearAuthError,
+            )
+        }
+        composable(CareviaRoute.ForgotPassword.route) {
+            ForgotPasswordScreen(
+                resetEmail = uiState.resetEmail,
+                resetCodeSent = uiState.resetCodeSent,
+                resetMessage = uiState.resetMessage,
+                demoResetCode = uiState.demoResetCode,
+                passwordResetSuccess = uiState.passwordResetSuccess,
+                authError = uiState.authError,
+                onRequestReset = viewModel::requestPasswordReset,
+                onResetPassword = viewModel::resetPassword,
+                onChangeEmail = viewModel::changeResetEmail,
+                onNavigateToLogin = {
+                    viewModel.clearPasswordResetState()
+                    navController.popBackStack()
+                },
+                onClearError = viewModel::clearAuthError,
             )
         }
         composable(CareviaRoute.Register.route) {
             RegisterScreen(
-                onRegisterSuccess = { fullName ->
-                    viewModel.updatePatientName(fullName)
+                onRegister = viewModel::register,
+                onRegisterSuccess = {
                     navController.navigate(CareviaRoute.Home.route) {
                         popUpTo(CareviaRoute.Login.route) {
                             inclusive = true
@@ -81,15 +115,34 @@ fun CareviaNavHost(
                     }
                 },
                 onNavigateToLogin = {
+                    viewModel.clearAuthError()
                     navController.popBackStack()
                 },
+                authError = uiState.authError,
+                onClearError = viewModel::clearAuthError,
             )
         }
         composable(CareviaRoute.Home.route) {
             HomeScreen(
                 summary = uiState.summary,
+                legalCategories = uiState.legalCategories,
+                featuredRights = uiState.featuredRights,
                 onViewAppointments = {
                     navController.navigate(CareviaRoute.Appointments.route) {
+                        popUpTo(CareviaRoute.Home.route) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                onViewReminders = {
+                    navController.navigate(CareviaRoute.Reminders.route) {
+                        popUpTo(CareviaRoute.Home.route) { saveState = true }
+                        launchSingleTop = true
+                        restoreState = true
+                    }
+                },
+                onViewProfile = {
+                    navController.navigate(CareviaRoute.Profile.route) {
                         popUpTo(CareviaRoute.Home.route) { saveState = true }
                         launchSingleTop = true
                         restoreState = true
@@ -107,7 +160,24 @@ fun CareviaNavHost(
             )
         }
         composable(CareviaRoute.Profile.route) {
-            ProfileScreen(patientName = uiState.summary.patientName)
+            ProfileScreen(
+                patientName = uiState.summary.patientName,
+                patientEmail = uiState.currentUserEmail,
+                upcomingCount = uiState.summary.upcomingCount,
+                activeReminders = uiState.summary.activeReminders,
+                accountSettings = uiState.accountSettings,
+                onUpdateName = viewModel::updateProfileName,
+                onChangePassword = viewModel::changePassword,
+                onUpdateSettings = viewModel::updateAccountSettings,
+                onLogout = {
+                    viewModel.logout()
+                    navController.navigate(CareviaRoute.Login.route) {
+                        popUpTo(navController.graph.id) {
+                            inclusive = true
+                        }
+                    }
+                },
+            )
         }
     }
 }

@@ -52,8 +52,12 @@ import com.carevia.app.ui.theme.CareviaTheme
 
 @Composable
 fun LoginScreen(
+    onLogin: (email: String, password: String) -> Boolean,
     onLoginSuccess: () -> Unit,
     onNavigateToRegister: () -> Unit = {},
+    onNavigateToForgotPassword: () -> Unit = {},
+    authError: String? = null,
+    onClearError: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var email by rememberSaveable { mutableStateOf("") }
@@ -63,6 +67,7 @@ fun LoginScreen(
     var passwordError by rememberSaveable { mutableStateOf<String?>(null) }
 
     fun validateAndLogin() {
+        onClearError()
         val trimmedEmail = email.trim()
         emailError = when {
             trimmedEmail.isEmpty() -> "Please enter your email address."
@@ -76,7 +81,9 @@ fun LoginScreen(
         }
 
         if (emailError == null && passwordError == null) {
-            onLoginSuccess()
+            if (onLogin(trimmedEmail, password)) {
+                onLoginSuccess()
+            }
         }
     }
 
@@ -134,24 +141,27 @@ fun LoginScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         CareviaCard {
+            if (authError != null) {
+                Text(
+                    text = authError,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(bottom = 12.dp),
+                )
+            }
+
             OutlinedTextField(
                 value = email,
                 onValueChange = {
                     email = it
                     if (emailError != null) emailError = null
+                    if (authError != null) onClearError()
                 },
                 label = { Text("Email Address") },
                 placeholder = { Text("you@example.com") },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Outlined.Email,
-                        contentDescription = null,
-                    )
-                },
+                leadingIcon = { Icon(Icons.Outlined.Email, contentDescription = null) },
                 isError = emailError != null,
-                supportingText = {
-                    emailError?.let { Text(it) }
-                },
+                supportingText = { emailError?.let { Text(it) } },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Email,
@@ -168,40 +178,22 @@ fun LoginScreen(
                 onValueChange = {
                     password = it
                     if (passwordError != null) passwordError = null
+                    if (authError != null) onClearError()
                 },
                 label = { Text("Password") },
                 placeholder = { Text("Enter your password") },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Outlined.Lock,
-                        contentDescription = null,
-                    )
-                },
+                leadingIcon = { Icon(Icons.Outlined.Lock, contentDescription = null) },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
-                            imageVector = if (passwordVisible) {
-                                Icons.Outlined.VisibilityOff
-                            } else {
-                                Icons.Outlined.Visibility
-                            },
-                            contentDescription = if (passwordVisible) {
-                                "Hide password"
-                            } else {
-                                "Show password"
-                            },
+                            imageVector = if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                            contentDescription = if (passwordVisible) "Hide password" else "Show password",
                         )
                     }
                 },
-                visualTransformation = if (passwordVisible) {
-                    VisualTransformation.None
-                } else {
-                    PasswordVisualTransformation()
-                },
+                visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                 isError = passwordError != null,
-                supportingText = {
-                    passwordError?.let { Text(it) }
-                },
+                supportingText = { passwordError?.let { Text(it) } },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Password,
@@ -211,7 +203,20 @@ fun LoginScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Box(modifier = Modifier.fillMaxWidth()) {
+                TextButton(
+                    onClick = onNavigateToForgotPassword,
+                    modifier = Modifier.align(Alignment.CenterEnd),
+                ) {
+                    Text(
+                        text = "Forgot Password?",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
 
             PrimaryActionButton(
                 text = "Log In",
@@ -235,6 +240,6 @@ fun LoginScreen(
 @Composable
 private fun LoginScreenPreview() {
     CareviaTheme {
-        LoginScreen(onLoginSuccess = {})
+        LoginScreen(onLogin = { _, _ -> true }, onLoginSuccess = {})
     }
 }

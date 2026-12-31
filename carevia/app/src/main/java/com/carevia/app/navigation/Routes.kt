@@ -15,6 +15,7 @@ sealed class CareviaRoute(
     data object Splash : CareviaRoute(route = "splash", label = "Splash")
     data object Login : CareviaRoute(route = "login", label = "Login")
     data object Register : CareviaRoute(route = "register", label = "Register")
+    data object ForgotPassword : CareviaRoute(route = "forgot_password", label = "Forgot Password")
     data object Home : CareviaRoute(route = "home", label = "Home", icon = Icons.Outlined.Home)
     data object Appointments : CareviaRoute(route = "appointments", label = "Visits", icon = Icons.Outlined.CalendarMonth)
     data object Reminders : CareviaRoute(route = "reminders", label = "Reminders", icon = Icons.Outlined.Notifications)

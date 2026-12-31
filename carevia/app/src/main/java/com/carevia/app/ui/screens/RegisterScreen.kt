@@ -43,8 +43,11 @@ import com.carevia.app.ui.theme.CareviaTheme
 
 @Composable
 fun RegisterScreen(
-    onRegisterSuccess: (String) -> Unit,
+    onRegister: (fullName: String, email: String, password: String) -> Boolean,
+    onRegisterSuccess: () -> Unit,
     onNavigateToLogin: () -> Unit,
+    authError: String? = null,
+    onClearError: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var fullName by rememberSaveable { mutableStateOf("") }
@@ -60,6 +63,7 @@ fun RegisterScreen(
     var confirmPasswordError by rememberSaveable { mutableStateOf<String?>(null) }
 
     fun validateAndRegister() {
+        onClearError()
         val trimmedName = fullName.trim()
         val trimmedEmail = email.trim()
 
@@ -81,7 +85,9 @@ fun RegisterScreen(
         }
 
         if (nameError == null && emailError == null && passwordError == null && confirmPasswordError == null) {
-            onRegisterSuccess(trimmedName)
+            if (onRegister(trimmedName, trimmedEmail, password)) {
+                onRegisterSuccess()
+            }
         }
     }
 
@@ -108,6 +114,15 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(24.dp))
 
         CareviaCard {
+            if (authError != null) {
+                Text(
+                    text = authError,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(bottom = 12.dp),
+                )
+            }
+
             OutlinedTextField(
                 value = fullName,
                 onValueChange = {
@@ -132,6 +147,7 @@ fun RegisterScreen(
                 onValueChange = {
                     email = it
                     if (emailError != null) emailError = null
+                    if (authError != null) onClearError()
                 },
                 label = { Text("Email Address") },
                 placeholder = { Text("you@example.com") },
@@ -233,6 +249,6 @@ fun RegisterScreen(
 @Composable
 private fun RegisterScreenPreview() {
     CareviaTheme {
-        RegisterScreen(onRegisterSuccess = {}, onNavigateToLogin = {})
+        RegisterScreen(onRegister = { _, _, _ -> true }, onRegisterSuccess = {}, onNavigateToLogin = {})
     }
 }
