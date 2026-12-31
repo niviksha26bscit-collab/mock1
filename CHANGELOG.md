@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [27db668] - 2026-12-31 13:18:37 IST
+
+- **Progression**: `9c5248a` --> `cfcfffb` --> `27db668`
+- **Old Commit Hash**: `9c5248a`
+- **New Commit Hash**: `27db668`
+- **Timestamp (IST)**: `2026-12-31 13:18:37 IST`
+- **Commit Message**: `add legal categories indian laws awarness and detailed legal guide pages`
+
+### Progression Summary
+Added the 6 legal categories (Maintenance Rights, Property Rights, Healthcare, Pensions, Protection, and Government Welfare Schemes) with LegalCategoriesScreen and aligned Featured Rights.
+Added IndianLegalAwarenessScreen featuring the Maintenance and Welfare of Parents and Senior Citizens Act, 2007 and 7 related Indian laws/schemes with official government links and helplines.
+Added LegalDetailScreen with a parameterized route (legal_detail/{categoryId}) displaying full explanations, real-life examples, important points, helplines, and official references for every category.
+Wired navigation from HomeScreen, LegalCategoriesScreen, and Featured Rights dialogs via CareviaNavHost.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__13-01-09.log (1 byte) is empty; the latest populated log remains 2026-12-31__12-00-05.log (4.9 KB).
+That log covers the earlier session through prompt 12 (Senior Citizen Rights), while prompts 13–15 were captured directly in this chat session.
+The committed changes match the prompt 13–15 deliverables across carevia/ (LegalCategoriesScreen, IndianLegalAwarenessScreen, and LegalDetailScreen).
+All keylogger log files remain untracked and unstaged outside the commit.
+
+---
+
 ## [9c5248a] - 2026-12-31 13:02:21 IST
 
 - **Progression**: `36124b4` --> `1fe8e58` --> `9c5248a`
