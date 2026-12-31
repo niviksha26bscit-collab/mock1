@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [36124b4] - 2026-12-31 12:57:58 IST
+
+- **Progression**: `c2aab72` --> `36124b4`
+- **Old Commit Hash**: `c2aab72`
+- **New Commit Hash**: `36124b4`
+- **Timestamp (IST)**: `2026-12-31 12:57:58 IST`
+- **Commit Message**: `feat: add auth persistence, forgot password, profile settings, and home dashboard`
+
+### Progression Summary
+Added local authentication persistence and salted PBKDF2 password hashing via AuthManager and PasswordHasher.
+Implemented the email-based Forgot Password flow with ForgotPasswordScreen, 6-digit hashed recovery codes, expiry, and navigation from LoginScreen.
+Enhanced ProfileScreen with user details, persisted notification/account settings, edit name and change password dialogs, and logout confirmation.
+Rebuilt HomeScreen into a dashboard featuring a welcome message, live search, quick access cards, legal categories, and featured rights.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-00-05.log (4.0 KB) captures this session in VS Code working across prompts 7 through 11.
+It records typing requests for registration, authentication/session persistence, forgot password email recovery, user profile settings, and the home dashboard.
+It also records the instruction to stage only carevia/ files, use the chosen feat commit message, commit, push, and report the commit hash and count.
+All committed files match the staged carevia/ feature changes, while the keylogger log files remain untracked and unstaged.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
