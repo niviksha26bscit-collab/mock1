@@ -13,6 +13,7 @@ sealed class CareviaRoute(
     val icon: ImageVector? = null,
 ) {
     data object Splash : CareviaRoute(route = "splash", label = "Splash")
+    data object Login : CareviaRoute(route = "login", label = "Login")
     data object Home : CareviaRoute(route = "home", label = "Home", icon = Icons.Outlined.Home)
     data object Appointments : CareviaRoute(route = "appointments", label = "Visits", icon = Icons.Outlined.CalendarMonth)
     data object Reminders : CareviaRoute(route = "reminders", label = "Reminders", icon = Icons.Outlined.Notifications)

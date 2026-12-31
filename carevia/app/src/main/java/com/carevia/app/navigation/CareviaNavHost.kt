@@ -15,6 +15,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.carevia.app.ui.screens.AppointmentsScreen
 import com.carevia.app.ui.screens.HomeScreen
+import com.carevia.app.ui.screens.LoginScreen
 import com.carevia.app.ui.screens.ProfileScreen
 import com.carevia.app.ui.screens.RemindersScreen
 import com.carevia.app.ui.screens.SplashScreen
@@ -44,8 +45,19 @@ fun CareviaNavHost(
         composable(CareviaRoute.Splash.route) {
             SplashScreen(
                 onFinished = {
-                    navController.navigate(CareviaRoute.Home.route) {
+                    navController.navigate(CareviaRoute.Login.route) {
                         popUpTo(CareviaRoute.Splash.route) {
+                            inclusive = true
+                        }
+                    }
+                },
+            )
+        }
+        composable(CareviaRoute.Login.route) {
+            LoginScreen(
+                onLoginSuccess = {
+                    navController.navigate(CareviaRoute.Home.route) {
+                        popUpTo(CareviaRoute.Login.route) {
                             inclusive = true
                         }
                     }

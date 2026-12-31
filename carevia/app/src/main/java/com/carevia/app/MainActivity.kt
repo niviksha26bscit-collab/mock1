@@ -30,7 +30,8 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
                 val backStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = backStackEntry?.destination?.route
-                val showBottomBar = currentRoute != CareviaRoute.Splash.route
+                val showBottomBar = currentRoute != CareviaRoute.Splash.route &&
+                    currentRoute != CareviaRoute.Login.route
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
